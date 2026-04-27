@@ -216,7 +216,7 @@ export default {
           if(this.isAid == data.aid && this.$store.state.menu.cause === true && this.$store.state.menu.other === false){
             // 同时清除未读消息
             this.chatData = data
-            this.claerMessageNum(data.session_id,data.message_count,data.aid,0) 
+            this.claerMessageNum(data.session_id,data.message_count,data.aid) 
             DeTemp.messages = this.chatData.messages = $.extend(true, [], tempData)
           }else{
             DeTemp.messages = $.extend(true, [], tempData)
@@ -280,7 +280,7 @@ export default {
           alist.unshift(blist[0]) // 将其提升到第一个 
           this.chatData = $.extend(true, [], blist[0]) // 并且 打开 对话窗口
           this.saveFromFriendsRecord(blist[0],'friends_yes');
-          this.claerMessageNum(blist[0].session_id,blist[0].message_count,blist[0].aid,0) // 同时清除未读消息
+          this.claerMessageNum(blist[0].session_id,blist[0].message_count,blist[0].aid) // 同时清除未读消息
         }else{
           selectData[0].messages = []
           selectData[0].current = 'current'
@@ -315,16 +315,21 @@ export default {
       }
       this.chatData = list
       this.isDefault = this.sendMsg = true
-      this.claerMessageNum(list.session_id,list.message_count,list.aid,index)
+      this.claerMessageNum(list.session_id,list.message_count,list.aid)
     },
-    claerMessageNum:function(session_id,message_count,aid,index){
+    claerMessageNum:function(session_id,message_count,aid){
       // 设置消息为已读
       if(message_count > 0){
         this.$post(this.claerMessageUrl,{session_id:session_id}).then((response) => {
           if(response.code === 200){
             this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) - parseInt(message_count),applyNum:this.$store.state.menu.applyNum})
-            this.data.offlinelist[index].message_count = 0
-
+            // 通过 session_id 查找对应的聊天列表项并清除未读计数
+            for(var i in this.data.offlinelist){
+              if(this.data.offlinelist[i].session_id === session_id){
+                this.data.offlinelist[i].message_count = 0
+                break
+              }
+            }
           }
         })
       }
