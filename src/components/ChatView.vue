@@ -3,7 +3,7 @@
     <navBar></navBar>
     <div class="ChatViewCont" v-show="chatData.nickname != 'default'"  :otheraid="chatData.aid">
        <div class="ChatViewContMenu">
-         <span class="">{{chatData.nickname}}</span>
+         <span class="userNameClick" @click="viewUserProfile(chatData)">{{chatData.nickname}}</span>
          <em v-if="chatData.playing_status != 0">正在玩：{{chatData.playing_status != 0 && chatData.nickname != 'default' ? chatData.playing_game_info.name : ''}}</em>
        </div>
        <div class="ChatViewContWarp">
@@ -12,8 +12,8 @@
                 <li :class="list.is_type" v-for="(list,index) in messageList">
                     <p class="chatTime" v-if="list.time">{{list.time}}</p>
                     <div class="chatStrip clearfix">
-                       <div class="chatUserImg">
-                          <img :src="list.avatar"/>
+                       <div class="chatUserImg" @click="viewUserInfo(list, index)">
+                          <img :src="list.avatar" class="avatarClick"/>
                        </div>
                        <div class="chatText">{{list.text}}</div>
                        <div class="chatState"></div>
@@ -199,6 +199,24 @@ export default {
           this.$store.commit('rulestate',{type:'other',status:true,data:data})
           $('.edContWarp').blur()
         }
+      })
+    },
+    viewUserInfo:function(list, index){
+      var userInfo = {}
+      if(list.is_type === 'isSelf'){
+        userInfo = this.$store.state.peinfo.list || {}
+      }else{
+        userInfo = this.chatData || {}
+      }
+      this.$store.commit('userInfoPopState', {
+        show: true,
+        userInfo: userInfo
+      })
+    },
+    viewUserProfile:function(userInfo){
+      this.$store.commit('userProfileState', {
+        show: true,
+        userInfo: userInfo || this.chatData
       })
     }
   },

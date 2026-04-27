@@ -1,0 +1,182 @@
+.UserProfile {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 9999; }
+
+.profileContainer {
+  position: absolute;
+  width: 400px;
+  height: 100%;
+  right: 0;
+  top: 0;
+  background: #fff;
+  z-index: 10000;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; }
+
+.profileHeader {
+  position: relative;
+  flex-shrink: 0; }
+  .profileHeader .backBtn {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    z-index: 10; }
+    .profileHeader .backBtn span {
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+      .profileHeader .backBtn span:hover {
+        color: #00aaff; }
+  .profileHeader .bgImage {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative; }
+    .profileHeader .bgImage .bgOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%); }
+  .profileHeader .userInfoSection {
+    position: relative;
+    padding: 0 20px 20px;
+    margin-top: -50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; }
+    .profileHeader .userInfoSection .userAvatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #fff;
+      margin-bottom: 10px; }
+      .profileHeader .userInfoSection .userAvatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; }
+    .profileHeader .userInfoSection .userName {
+      font-size: 20px;
+      font-family: "Microsoft YaHei";
+      color: #404040;
+      font-weight: bold;
+      margin-bottom: 5px; }
+    .profileHeader .userInfoSection .userId {
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #999; }
+
+.profileContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px; }
+  .profileContent::-webkit-scrollbar {
+    width: 5px;
+    height: 4px; }
+  .profileContent:hover::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    background: rgba(0, 0, 0, 0.1); }
+  .profileContent:hover::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.2); }
+
+.infoSection {
+  padding: 20px 0;
+  border-bottom: 1px solid #f0f0f0; }
+  .infoSection .infoItem {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 14px;
+    font-family: "Microsoft YaHei"; }
+    .infoSection .infoItem .infoIcon {
+      width: 20px;
+      height: 20px;
+      margin-right: 15px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center; }
+    .infoSection .infoItem .phoneIcon {
+      background-image: url(../../images/icon.png); }
+    .infoSection .infoItem .emailIcon {
+      background-image: url(../../images/m.png); }
+    .infoSection .infoItem .statusIcon {
+      background-image: url(../../images/w.png); }
+    .infoSection .infoItem .infoLabel {
+      flex: 1;
+      color: #666; }
+    .infoSection .infoItem .infoValue {
+      color: #404040; }
+      .infoSection .infoItem .infoValue.online {
+        color: #00aaff; }
+
+.entranceSection {
+  padding: 20px 0; }
+  .entranceSection .sectionTitle {
+    font-size: 16px;
+    font-family: "Microsoft YaHei";
+    color: #404040;
+    font-weight: bold;
+    margin-bottom: 15px; }
+  .entranceSection .entranceList .entranceItem {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer; }
+    .entranceSection .entranceList .entranceItem:last-child {
+      border-bottom: none; }
+    .entranceSection .entranceList .entranceItem:hover {
+      background: #f9f9f9;
+      margin: 0 -20px;
+      padding: 15px 20px; }
+    .entranceSection .entranceList .entranceItem .entranceIcon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      margin-right: 15px;
+      background-size: cover;
+      background-position: center; }
+    .entranceSection .entranceList .entranceItem .momentsIcon {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .entranceSection .entranceList .entranceItem .videoIcon {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .entranceSection .entranceList .entranceItem .entranceInfo {
+      flex: 1; }
+      .entranceSection .entranceList .entranceItem .entranceInfo .entranceName {
+        font-size: 15px;
+        font-family: "Microsoft YaHei";
+        color: #404040;
+        margin-bottom: 3px; }
+      .entranceSection .entranceList .entranceItem .entranceInfo .entranceDesc {
+        font-size: 12px;
+        font-family: "Microsoft YaHei";
+        color: #999; }
+    .entranceSection .entranceList .entranceItem .entranceArrow {
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid #ccc;
+      border-bottom: 2px solid #ccc;
+      transform: rotate(-45deg); }
+
+.divMask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.3); }
