@@ -331,53 +331,163 @@ export default {
     },
   },
   mounted(){
-    //离线消息   获取到时  同时存储到本地
-    var vm = this
-    vm.$http({
-      url: this.data.offlineUrl,
-      method: 'jsonp',
-      params: {},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
+    var mockChatList = [
+      {
+        aid: 10002,
+        nickname: '张三',
+        avatar: require('@/images/default.png'),
+        session_id: 'session_10001_10002',
+        message_count: 3,
+        last_message: '好的，明天见！',
+        last_send_at: '14:30',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: 'current',
+        messages: [
+          {
+            text: '你好，在吗？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:20:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '在的，有什么事吗？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:22:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '明天一起吃饭吧？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:25:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '好的，明天见！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:30:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10003,
+        nickname: '李四',
+        avatar: require('@/images/default2.jpg'),
+        session_id: 'session_10001_10003',
+        message_count: 1,
+        last_message: '项目进展怎么样了？',
+        last_send_at: '昨天',
+        is_online: 0,
+        playing_status: 1,
+        playing_game_info: {
+          name: '王者荣耀'
+        },
+        current: '',
+        messages: [
+          {
+            text: '项目进展怎么样了？',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-25 10:00:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10004,
+        nickname: '王五',
+        avatar: require('@/images/default.png'),
+        session_id: 'session_10001_10004',
+        message_count: 0,
+        last_message: '收到，谢谢！',
+        last_send_at: '周一',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: '',
+        messages: [
+          {
+            text: '文件已经发送到你邮箱了',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-22 09:00:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '收到，谢谢！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-22 09:30:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10005,
+        nickname: '测试群聊',
+        avatar: require('@/images/default2.jpg'),
+        session_id: 'session_group_10001',
+        message_count: 5,
+        last_message: '[图片]',
+        last_send_at: '上周',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: '',
+        messages: [
+          {
+            text: '大家好！',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:00:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '你好！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-20 10:05:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '今天有什么安排吗？',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:10:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '没什么特别的安排',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-20 10:15:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '[图片]',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:20:00',
+            is_type: 'isOther'
+          }
+        ]
       }
-    }).then(function (res) {
-      if(res.body.code === 200){
-        var DeTemp = {"session_id":"",messages:[]};
-        for(var i in res.body.list){
-          this.data.offlinelist.push(res.body.list[i])
-          var list = res.body.list[i]
-          DeTemp.session_id = list.session_id
-          DeTemp.messages = list.messages
-          this.$store.commit('chatrecordstate',{data:DeTemp})
-        }
-        this.data.offineContNum = res.body.sum_count
-        this.$store.commit('menustate',{messageNum:res.body.sum_count,applyNum:this.$store.state.menu.applyNum})
-      }
-    })
+    ]
 
+    this.data.offlinelist = mockChatList
+    this.data.offineContNum = 9
 
-    // this.$fetch(this.data.offlineUrl).then((response) => {
-    //   if(response.code === 200){
-    //     var DeTemp = {"session_id":"",messages:[]};
-    //     for(var i in response.list){
-    //       this.data.offlinelist.push(response.list[i])
-    //       var list = response.list[i]
-    //       DeTemp.session_id = list.session_id
-    //       DeTemp.messages = list.messages
-    //       this.$store.commit('chatrecordstate',{data:DeTemp})
-    //     }
-    //     this.data.offineContNum = response.sum_count
-    //     this.$store.commit('menustate',{messageNum:response.sum_count,applyNum:this.$store.state.menu.applyNum})
-    //   }
-    // })
-    //当前时间
-    this.$fetch(this.getTimeUrl).then((response) => {
-      if(response.code === 200){
-        this.oldDate = this.time(response.timestamp,'qt')
-      }
-    })
+    var DeTemp = {"session_id":"",messages:[]};
+    for(var i in mockChatList){
+      var list = mockChatList[i]
+      DeTemp.session_id = list.session_id
+      DeTemp.messages = list.messages
+      this.$store.commit('chatrecordstate',{data:DeTemp})
+    }
+
+    this.$store.commit('menustate',{messageNum: 9, applyNum: 2})
+
+    this.oldDate = this.time(Math.floor(Date.now() / 1000), 'qt')
   },
   created: function () {
     // $(window).resize(function(){

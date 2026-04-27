@@ -3,7 +3,6 @@ import Router from 'vue-router'
 import Index from '@/components/Index'
 // import EasyScroll from 'easyscroll'
 import VueContextMenu from 'vue-contextmenu'
-import 'vue-contextmenu/style/css/font-awesome.min.css'
 import VueResource from 'vue-resource'
 Vue.use(VueContextMenu)
 // Vue.use(EasyScroll)
