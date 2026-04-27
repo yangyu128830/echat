@@ -153,19 +153,24 @@ export default {
           defaultMessage.avatar = blist[0].avatar
           tempData.push(defaultMessage)
           blist[0].messages = $.extend(true, [], tempData)
-          blist[0].message_count = blist[0].message_count + 1
+          // 只有当当前没有在和该好友聊天时，才增加未读计数
+          if(parseInt(this.isAid) !== parseInt(chatText.aid)){
+            blist[0].message_count = blist[0].message_count + 1
+            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(1),applyNum:this.$store.state.menu.applyNum})
+          }
           blist[0].last_message = chatText.content
           blist[0].last_send_at = this.time(chatText.timestamp,'hm')
           alist.unshift(blist[0]) // 将其提升到第一个
           this.saveFromChatRecord(blist[0],'chat_yes')
           this.data.offlinelist = $.extend(true, [], alist)
-          this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(1),applyNum:this.$store.state.menu.applyNum})
         }else{
+          // 只有当当前没有在和该好友聊天时，才增加未读计数
+          var shouldIncreaseUnread = parseInt(this.isAid) !== parseInt(chatText.aid)
           this.$fetch(this.getfriendInfo,{friend_aid:parseInt(chatText.aid)}).then((response) => {
           if(response.code === 200){
               var newData= response.result
               defaultMessage.avatar = newData.avatar
-              newData.message_count = 1
+              newData.message_count = shouldIncreaseUnread ? 1 : 0
               newData.last_message = chatText.content
               newData.last_send_at = this.time(chatText.timestamp,'hm')
               newData.current = ''
@@ -173,17 +178,21 @@ export default {
               newData.messages.push(defaultMessage)
               this.data.offlinelist.push(newData)
               this.saveFromChatRecord(newData,'chat_no')
-              this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+              if(shouldIncreaseUnread){
+                this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+              }
             }
           })
         } 
       }else{ // 如果聊天列表不存在则说明该会话没有产生过，则需要新建一个  并且新建聊天存储区
         var _this = this
+        // 只有当当前没有在和该好友聊天时，才增加未读计数
+        var shouldIncreaseUnread = parseInt(this.isAid) !== parseInt(chatText.aid)
         this.$fetch(this.getfriendInfo,{friend_aid:parseInt(chatText.aid)}).then((response) => {
           if(response.code === 200){
             var newData = response.result
             defaultMessage.avatar = newData.avatar
-            newData.message_count = 1
+            newData.message_count = shouldIncreaseUnread ? 1 : 0
             newData.last_message = chatText.content
             newData.last_send_at = this.time(chatText.timestamp,'hm')
             newData.messages = []
@@ -191,7 +200,9 @@ export default {
             newData.messages.push(defaultMessage)
             _this.data.offlinelist.push(newData)
             _this.saveFromChatRecord(newData,'chat_no')
-            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+            if(shouldIncreaseUnread){
+              this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+            }
           }
         })
       }
@@ -213,7 +224,8 @@ export default {
           }
           tempData2 = $.extend(true, [], data.messages)
           tempData.push(tempData2[0]) 
-          if(this.isAid == data.aid && this.$store.state.menu.cause === true && this.$store.state.menu.other === false){
+          // 只有当当前正在和该好友聊天时，才清除未读消息
+          if(parseInt(this.isAid) === parseInt(data.aid)){
             // 同时清除未读消息
             this.chatData = data
             this.claerMessageNum(data.session_id,data.message_count,data.aid) 
@@ -320,17 +332,22 @@ export default {
     claerMessageNum:function(session_id,message_count,aid){
       // 设置消息为已读
       if(message_count > 0){
+        // 立即清除本地未读计数，不依赖服务器响应
+        this.$store.commit('menustate',{messageNum:Math.max(0, parseInt(this.$store.state.menu.messageNum) - parseInt(message_count)),applyNum:this.$store.state.menu.applyNum})
+        // 通过 session_id 查找对应的聊天列表项并清除未读计数
+        for(var i in this.data.offlinelist){
+          if(this.data.offlinelist[i].session_id === session_id){
+            this.data.offlinelist[i].message_count = 0
+            break
+          }
+        }
+        // 异步发送请求到服务器，确保服务器端的状态也被更新
         this.$post(this.claerMessageUrl,{session_id:session_id}).then((response) => {
           if(response.code === 200){
-            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) - parseInt(message_count),applyNum:this.$store.state.menu.applyNum})
-            // 通过 session_id 查找对应的聊天列表项并清除未读计数
-            for(var i in this.data.offlinelist){
-              if(this.data.offlinelist[i].session_id === session_id){
-                this.data.offlinelist[i].message_count = 0
-                break
-              }
-            }
+            console.log('消息已标记为已读:', session_id)
           }
+        }).catch((error) => {
+          console.error('标记消息已读失败:', error)
         })
       }
     },
