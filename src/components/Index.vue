@@ -26,6 +26,8 @@
       <AddContacts v-show="$store.state.menu.other === true && $store.state.menu.cause === false "></AddContacts>
     </div>
     <RulePop v-show="$store.state.rule.status === true"></RulePop>
+    <UserInfoPop></UserInfoPop>
+    <UserProfile></UserProfile>
   </div>
 </template>
 <script>
@@ -33,6 +35,8 @@ import RulePop from './RulePop.vue'
 import Chat from './Chat.vue'
 import Contacts from './Contacts.vue'
 import AddContacts from './AddContacts.vue'
+import UserInfoPop from './UserInfoPop.vue'
+import UserProfile from './UserProfile.vue'
 import store from '@/store/index.js'
 export default {
   name: 'Index',
@@ -40,7 +44,9 @@ export default {
     RulePop:RulePop,
     Chat: Chat,
     Contacts: Contacts,
-    AddContacts: AddContacts
+    AddContacts: AddContacts,
+    UserInfoPop: UserInfoPop,
+    UserProfile: UserProfile
   },
   data () {
     return {
