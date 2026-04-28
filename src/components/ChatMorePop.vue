@@ -67,11 +67,37 @@ export default {
     }
   },
   methods: {
+    getStorageKey: function(aid) {
+      return 'chat_more_settings_' + aid
+    },
+    loadSettings: function(aid) {
+      if (!aid) return
+      var key = this.getStorageKey(aid)
+      var saved = localStorage.getItem(key)
+      if (saved) {
+        try {
+          var settings = JSON.parse(saved)
+          this.isBlocked = settings.isBlocked || false
+          this.isMuted = settings.isMuted || false
+          this.isPinned = settings.isPinned || false
+        } catch (e) {
+          console.error('加载设置失败:', e)
+        }
+      }
+    },
+    saveSettings: function() {
+      if (!this.userInfo || !this.userInfo.aid) return
+      var key = this.getStorageKey(this.userInfo.aid)
+      var settings = {
+        isBlocked: this.isBlocked,
+        isMuted: this.isMuted,
+        isPinned: this.isPinned
+      }
+      localStorage.setItem(key, JSON.stringify(settings))
+    },
     openPop: function(userInfo) {
       this.userInfo = userInfo || {}
-      this.isBlocked = false
-      this.isMuted = false
-      this.isPinned = false
+      this.loadSettings(userInfo && userInfo.aid)
       this.show = true
     },
     closePop: function() {
@@ -83,6 +109,7 @@ export default {
       this.$store.commit('chatMorePopState', {
         isBlocked: this.isBlocked
       })
+      this.saveSettings()
       console.log(this.isBlocked ? '已拉黑' : '已取消拉黑')
     },
     toggleMuted: function() {
@@ -90,6 +117,7 @@ export default {
       this.$store.commit('chatMorePopState', {
         isMuted: this.isMuted
       })
+      this.saveSettings()
       console.log(this.isMuted ? '已开启免打扰' : '已关闭免打扰')
     },
     togglePinned: function() {
@@ -97,6 +125,7 @@ export default {
       this.$store.commit('chatMorePopState', {
         isPinned: this.isPinned
       })
+      this.saveSettings()
       console.log(this.isPinned ? '已置顶聊天' : '已取消置顶')
     },
     viewChatHistory: function() {
