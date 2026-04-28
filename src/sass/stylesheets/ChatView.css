@@ -59,7 +59,43 @@
   color: #00aaff;
   cursor: pointer;
 }
-/* line 56, ../sass/ChatView.scss */
+/* line 53, ../sass/ChatView.scss */
+.ChatView .ChatViewContMenu .moreBtn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+/* line 67, ../sass/ChatView.scss */
+.ChatView .ChatViewContMenu .moreBtn:hover {
+  background: rgba(0, 170, 255, 0.1);
+}
+/* line 71, ../sass/ChatView.scss */
+.ChatView .ChatViewContMenu .moreBtn:active {
+  background: rgba(0, 170, 255, 0.15);
+}
+/* line 75, ../sass/ChatView.scss */
+.ChatView .ChatViewContMenu .moreBtn .dot {
+  width: 5px;
+  height: 5px;
+  background: #999;
+  border-radius: 50%;
+  margin: 0 2px;
+  transition: background 0.2s ease;
+}
+/* line 84, ../sass/ChatView.scss */
+.ChatView .ChatViewContMenu .moreBtn:hover .dot {
+  background: #00aaff;
+}
+/* line 89, ../sass/ChatView.scss */
 .ChatView .ChatViewContWarp {
   width: 100%;
   height: 403px;
