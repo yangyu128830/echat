@@ -9,6 +9,7 @@
 }
 /* line 10, ../sass/ChatView.scss */
 .ChatView .ChatViewContMenu {
+  position: relative;
   width: 100%;
   height: 29px;
   line-height: 20px;
