@@ -131,7 +131,25 @@
   color: white;
   background-color: #f74c31;
 }
-/* line 119, ../sass/Index.scss */
+/* line 117, ../sass/Index.scss */
+.Menu .menuList li.moments {
+  height: 20px;
+  width: 20px;
+  padding: 15px 24px;
+}
+/* line 121, ../sass/Index.scss */
+.Menu .menuList li.moments div {
+  width: 20px;
+  height: 20px;
+  background: url(../../images/img.png) no-repeat center center;
+  background-size: contain;
+  opacity: 0.7;
+}
+/* line 128, ../sass/Index.scss */
+.Menu .menuList li.moments:hover div, .Menu .menuList li.moments.current div {
+  opacity: 1;
+}
+/* line 133, ../sass/Index.scss */
 .Menu .otherList {
   position: absolute;
   left: 0;
