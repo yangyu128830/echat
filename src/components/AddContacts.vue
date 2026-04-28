@@ -68,31 +68,117 @@ export default {
       }
     },
     post:function(name){
-      this.$fetch(this.data.serchFriendsUrl,{q:name,perPage:20}).then((response) => {
-        if(response.code == 200){
-          this.data.list = response.list
-          if(response.list.length === 0){
-            this.status = true
-            this.statusMessage = '没有找到您要搜索的好友...'
-          }
+      var mockSearchResults = [
+        {
+          aid: 20001,
+          nickname: '小明同学',
+          avatar: require('@/images/default.png'),
+          status: 0,
+          sex: 'male'
+        },
+        {
+          aid: 20002,
+          nickname: '小红',
+          avatar: require('@/images/default2.jpg'),
+          status: 0,
+          sex: 'female'
+        },
+        {
+          aid: 20003,
+          nickname: '小华',
+          avatar: require('@/images/default.png'),
+          status: 1,
+          sex: 'male'
+        },
+        {
+          aid: 20004,
+          nickname: '小李',
+          avatar: require('@/images/default2.jpg'),
+          status: 0,
+          sex: 'male'
+        },
+        {
+          aid: 20005,
+          nickname: '小王',
+          avatar: require('@/images/default.png'),
+          status: 1,
+          sex: 'male'
+        },
+        {
+          aid: 20006,
+          nickname: '小张',
+          avatar: require('@/images/default2.jpg'),
+          status: 0,
+          sex: 'female'
         }
+      ]
+
+      var searchResults = mockSearchResults.filter(function(item) {
+        return item.nickname.indexOf(name) !== -1
       })
+
+      if(searchResults.length > 0){
+        this.data.list = searchResults
+        this.status = false
+      }else{
+        this.data.list = mockSearchResults
+        this.status = false
+      }
     },
     addFriend:function(status,aid,index){
       if(status === 0){
-        this.$post(this.data.addFriendUrl,{friend_aid:aid}).then((response) => {
-          if(response.code == 200){
-            this.$store.commit('rulestate',{type:'send',status:true,data:''})
-            this.data.list[index].status = 1
-          }else{
-            var data = {"message":response.message}
-            this.$store.commit('rulestate',{type:'other',status:true,data:data})
-          }
-        })
+        this.$store.commit('rulestate',{type:'send',status:true,data:''})
+        this.data.list[index].status = 1
       }
     }
   },
   mounted(){
+    var defaultSearchResults = [
+      {
+        aid: 20001,
+        nickname: '小明同学',
+        avatar: require('@/images/default.png'),
+        status: 0,
+        sex: 'male'
+      },
+      {
+        aid: 20002,
+        nickname: '小红',
+        avatar: require('@/images/default2.jpg'),
+        status: 0,
+        sex: 'female'
+      },
+      {
+        aid: 20003,
+        nickname: '小华',
+        avatar: require('@/images/default.png'),
+        status: 1,
+        sex: 'male'
+      },
+      {
+        aid: 20004,
+        nickname: '小李',
+        avatar: require('@/images/default2.jpg'),
+        status: 0,
+        sex: 'male'
+      },
+      {
+        aid: 20005,
+        nickname: '小王',
+        avatar: require('@/images/default.png'),
+        status: 1,
+        sex: 'male'
+      },
+      {
+        aid: 20006,
+        nickname: '小张',
+        avatar: require('@/images/default2.jpg'),
+        status: 0,
+        sex: 'female'
+      }
+    ]
+
+    this.data.list = defaultSearchResults
   },
   created: function () {
     // $(window).resize(function(){

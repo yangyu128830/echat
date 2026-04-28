@@ -26,6 +26,8 @@
       <AddContacts v-show="$store.state.menu.other === true && $store.state.menu.cause === false "></AddContacts>
     </div>
     <RulePop v-show="$store.state.rule.status === true"></RulePop>
+    <UserInfoPop></UserInfoPop>
+    <UserProfile></UserProfile>
   </div>
 </template>
 <script>
@@ -33,6 +35,8 @@ import RulePop from './RulePop.vue'
 import Chat from './Chat.vue'
 import Contacts from './Contacts.vue'
 import AddContacts from './AddContacts.vue'
+import UserInfoPop from './UserInfoPop.vue'
+import UserProfile from './UserProfile.vue'
 import store from '@/store/index.js'
 export default {
   name: 'Index',
@@ -40,7 +44,9 @@ export default {
     RulePop:RulePop,
     Chat: Chat,
     Contacts: Contacts,
-    AddContacts: AddContacts
+    AddContacts: AddContacts,
+    UserInfoPop: UserInfoPop,
+    UserProfile: UserProfile
   },
   data () {
     return {
@@ -56,28 +62,19 @@ export default {
   methods: {
   },
   mounted(){
-    // this.$fetch(this.data.peInfoUrl).then((response) => {
-    //   if(response.code === 200){
-    //     this.data.info = response
-    //     this.$store.commit('perinfo',{data:response})
-    //   }
-    // }) 
-    var vm = this
-    vm.$http({
-      url: this.data.peInfoUrl,
-      method: 'jsonp',
-      params: {},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
+    var mockUserInfo = {
+      code: 200,
+      aid: 10001,
+      nickname: '测试用户',
+      avatar: require('@/images/default.png'),
+      is_online: 1,
+      playing_status: 0,
+      playing_game_info: {
+        name: ''
       }
-    }).then(function (res) {
-      if(res.body.code === 200){
-        this.data.info = res.body
-        this.$store.commit('perinfo',{data:res.body})
-      }
-    })
+    }
+    this.data.info = mockUserInfo
+    this.$store.commit('perinfo',{data: mockUserInfo})
   },
   created: function () {
     // $(window).resize(function(){

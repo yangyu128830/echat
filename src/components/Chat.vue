@@ -153,19 +153,24 @@ export default {
           defaultMessage.avatar = blist[0].avatar
           tempData.push(defaultMessage)
           blist[0].messages = $.extend(true, [], tempData)
-          blist[0].message_count = blist[0].message_count + 1
+          // 只有当当前没有在和该好友聊天时，才增加未读计数
+          if(parseInt(this.isAid) !== parseInt(chatText.aid)){
+            blist[0].message_count = blist[0].message_count + 1
+            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(1),applyNum:this.$store.state.menu.applyNum})
+          }
           blist[0].last_message = chatText.content
           blist[0].last_send_at = this.time(chatText.timestamp,'hm')
           alist.unshift(blist[0]) // 将其提升到第一个
           this.saveFromChatRecord(blist[0],'chat_yes')
           this.data.offlinelist = $.extend(true, [], alist)
-          this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(1),applyNum:this.$store.state.menu.applyNum})
         }else{
+          // 只有当当前没有在和该好友聊天时，才增加未读计数
+          var shouldIncreaseUnread = parseInt(this.isAid) !== parseInt(chatText.aid)
           this.$fetch(this.getfriendInfo,{friend_aid:parseInt(chatText.aid)}).then((response) => {
           if(response.code === 200){
               var newData= response.result
               defaultMessage.avatar = newData.avatar
-              newData.message_count = 1
+              newData.message_count = shouldIncreaseUnread ? 1 : 0
               newData.last_message = chatText.content
               newData.last_send_at = this.time(chatText.timestamp,'hm')
               newData.current = ''
@@ -173,17 +178,21 @@ export default {
               newData.messages.push(defaultMessage)
               this.data.offlinelist.push(newData)
               this.saveFromChatRecord(newData,'chat_no')
-              this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+              if(shouldIncreaseUnread){
+                this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+              }
             }
           })
         } 
       }else{ // 如果聊天列表不存在则说明该会话没有产生过，则需要新建一个  并且新建聊天存储区
         var _this = this
+        // 只有当当前没有在和该好友聊天时，才增加未读计数
+        var shouldIncreaseUnread = parseInt(this.isAid) !== parseInt(chatText.aid)
         this.$fetch(this.getfriendInfo,{friend_aid:parseInt(chatText.aid)}).then((response) => {
           if(response.code === 200){
             var newData = response.result
             defaultMessage.avatar = newData.avatar
-            newData.message_count = 1
+            newData.message_count = shouldIncreaseUnread ? 1 : 0
             newData.last_message = chatText.content
             newData.last_send_at = this.time(chatText.timestamp,'hm')
             newData.messages = []
@@ -191,7 +200,9 @@ export default {
             newData.messages.push(defaultMessage)
             _this.data.offlinelist.push(newData)
             _this.saveFromChatRecord(newData,'chat_no')
-            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+            if(shouldIncreaseUnread){
+              this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) + parseInt(newData.message_count),applyNum:this.$store.state.menu.applyNum})
+            }
           }
         })
       }
@@ -213,10 +224,11 @@ export default {
           }
           tempData2 = $.extend(true, [], data.messages)
           tempData.push(tempData2[0]) 
-          if(this.isAid == data.aid && this.$store.state.menu.cause === true && this.$store.state.menu.other === false){
+          // 只有当当前正在和该好友聊天时，才清除未读消息
+          if(parseInt(this.isAid) === parseInt(data.aid)){
             // 同时清除未读消息
             this.chatData = data
-            this.claerMessageNum(data.session_id,data.message_count,data.aid,0) 
+            this.claerMessageNum(data.session_id,data.message_count,data.aid) 
             DeTemp.messages = this.chatData.messages = $.extend(true, [], tempData)
           }else{
             DeTemp.messages = $.extend(true, [], tempData)
@@ -280,7 +292,7 @@ export default {
           alist.unshift(blist[0]) // 将其提升到第一个 
           this.chatData = $.extend(true, [], blist[0]) // 并且 打开 对话窗口
           this.saveFromFriendsRecord(blist[0],'friends_yes');
-          this.claerMessageNum(blist[0].session_id,blist[0].message_count,blist[0].aid,0) // 同时清除未读消息
+          this.claerMessageNum(blist[0].session_id,blist[0].message_count,blist[0].aid) // 同时清除未读消息
         }else{
           selectData[0].messages = []
           selectData[0].current = 'current'
@@ -315,69 +327,189 @@ export default {
       }
       this.chatData = list
       this.isDefault = this.sendMsg = true
-      this.claerMessageNum(list.session_id,list.message_count,list.aid,index)
+      this.claerMessageNum(list.session_id,list.message_count,list.aid)
     },
-    claerMessageNum:function(session_id,message_count,aid,index){
+    claerMessageNum:function(session_id,message_count,aid){
       // 设置消息为已读
       if(message_count > 0){
+        // 立即清除本地未读计数，不依赖服务器响应
+        this.$store.commit('menustate',{messageNum:Math.max(0, parseInt(this.$store.state.menu.messageNum) - parseInt(message_count)),applyNum:this.$store.state.menu.applyNum})
+        // 通过 session_id 查找对应的聊天列表项并清除未读计数
+        for(var i in this.data.offlinelist){
+          if(this.data.offlinelist[i].session_id === session_id){
+            this.data.offlinelist[i].message_count = 0
+            break
+          }
+        }
+        // 异步发送请求到服务器，确保服务器端的状态也被更新
         this.$post(this.claerMessageUrl,{session_id:session_id}).then((response) => {
           if(response.code === 200){
-            this.$store.commit('menustate',{messageNum:parseInt(this.$store.state.menu.messageNum) - parseInt(message_count),applyNum:this.$store.state.menu.applyNum})
-            this.data.offlinelist[index].message_count = 0
-
+            console.log('消息已标记为已读:', session_id)
           }
+        }).catch((error) => {
+          console.error('标记消息已读失败:', error)
         })
       }
     },
   },
   mounted(){
-    //离线消息   获取到时  同时存储到本地
-    var vm = this
-    vm.$http({
-      url: this.data.offlineUrl,
-      method: 'jsonp',
-      params: {},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
+    var mockChatList = [
+      {
+        aid: 10002,
+        nickname: '张三',
+        avatar: require('@/images/default.png'),
+        session_id: 'session_10001_10002',
+        message_count: 3,
+        last_message: '好的，明天见！',
+        last_send_at: '14:30',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: 'current',
+        messages: [
+          {
+            text: '你好，在吗？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:20:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '在的，有什么事吗？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:22:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '明天一起吃饭吧？',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:25:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '好的，明天见！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-26 14:30:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10003,
+        nickname: '李四',
+        avatar: require('@/images/default2.jpg'),
+        session_id: 'session_10001_10003',
+        message_count: 1,
+        last_message: '项目进展怎么样了？',
+        last_send_at: '昨天',
+        is_online: 0,
+        playing_status: 1,
+        playing_game_info: {
+          name: '王者荣耀'
+        },
+        current: '',
+        messages: [
+          {
+            text: '项目进展怎么样了？',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-25 10:00:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10004,
+        nickname: '王五',
+        avatar: require('@/images/default.png'),
+        session_id: 'session_10001_10004',
+        message_count: 0,
+        last_message: '收到，谢谢！',
+        last_send_at: '周一',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: '',
+        messages: [
+          {
+            text: '文件已经发送到你邮箱了',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-22 09:00:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '收到，谢谢！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-22 09:30:00',
+            is_type: 'isOther'
+          }
+        ]
+      },
+      {
+        aid: 10005,
+        nickname: '测试群聊',
+        avatar: require('@/images/default2.jpg'),
+        session_id: 'session_group_10001',
+        message_count: 5,
+        last_message: '[图片]',
+        last_send_at: '上周',
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        },
+        current: '',
+        messages: [
+          {
+            text: '大家好！',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:00:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '你好！',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-20 10:05:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '今天有什么安排吗？',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:10:00',
+            is_type: 'isOther'
+          },
+          {
+            text: '没什么特别的安排',
+            avatar: require('@/images/default.png'),
+            time: '2026-04-20 10:15:00',
+            is_type: 'isSelf'
+          },
+          {
+            text: '[图片]',
+            avatar: require('@/images/default2.jpg'),
+            time: '2026-04-20 10:20:00',
+            is_type: 'isOther'
+          }
+        ]
       }
-    }).then(function (res) {
-      if(res.body.code === 200){
-        var DeTemp = {"session_id":"",messages:[]};
-        for(var i in res.body.list){
-          this.data.offlinelist.push(res.body.list[i])
-          var list = res.body.list[i]
-          DeTemp.session_id = list.session_id
-          DeTemp.messages = list.messages
-          this.$store.commit('chatrecordstate',{data:DeTemp})
-        }
-        this.data.offineContNum = res.body.sum_count
-        this.$store.commit('menustate',{messageNum:res.body.sum_count,applyNum:this.$store.state.menu.applyNum})
-      }
-    })
+    ]
 
+    this.data.offlinelist = mockChatList
+    this.data.offineContNum = 9
 
-    // this.$fetch(this.data.offlineUrl).then((response) => {
-    //   if(response.code === 200){
-    //     var DeTemp = {"session_id":"",messages:[]};
-    //     for(var i in response.list){
-    //       this.data.offlinelist.push(response.list[i])
-    //       var list = response.list[i]
-    //       DeTemp.session_id = list.session_id
-    //       DeTemp.messages = list.messages
-    //       this.$store.commit('chatrecordstate',{data:DeTemp})
-    //     }
-    //     this.data.offineContNum = response.sum_count
-    //     this.$store.commit('menustate',{messageNum:response.sum_count,applyNum:this.$store.state.menu.applyNum})
-    //   }
-    // })
-    //当前时间
-    this.$fetch(this.getTimeUrl).then((response) => {
-      if(response.code === 200){
-        this.oldDate = this.time(response.timestamp,'qt')
-      }
-    })
+    var DeTemp = {"session_id":"",messages:[]};
+    for(var i in mockChatList){
+      var list = mockChatList[i]
+      DeTemp.session_id = list.session_id
+      DeTemp.messages = list.messages
+      this.$store.commit('chatrecordstate',{data:DeTemp})
+    }
+
+    this.$store.commit('menustate',{messageNum: 9, applyNum: 2})
+
+    this.oldDate = this.time(Math.floor(Date.now() / 1000), 'qt')
   },
   created: function () {
     // $(window).resize(function(){

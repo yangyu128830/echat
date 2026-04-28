@@ -12,7 +12,7 @@
            <div class="addContactsList overflow" v-if="data[1].ApplyList.length">
               <div class="ulwrapper">
                 <ul>
-                   <li v-for="(list,index) in data[1].ApplyList" @click="mFadd(list.aid,list.id,true)" :useraid="list.aid" :userid="list.id">
+                   <li v-for="list in data[1].ApplyList" :key="list.aid" @click="mFadd(list.aid, list.id, true)" :useraid="list.aid" :userid="list.id">
                       <div class="userHd">
                         <div class="userHdImg"><img :src="list.avatar"/></div>
                       </div>
@@ -58,6 +58,7 @@
   </div>
 </template>
 <script>
+/* global $ */
 import ContactsView from './ContactsView.vue'
 export default {
   name: 'Contacts',
@@ -366,71 +367,103 @@ export default {
     }
   },
   mounted(){
-   // 好友列表
-    var vm = this
-    vm.$http({
-      url: this.data[0].friendsUrl,
-      method: 'jsonp',
-      params: {},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if(res.body.code === 200){
-        for(var i in res.body.friend_list){
-          if(res.body.friend_list[i].is_online !== 0){
-            this.data[0].onlineNum += 1
-          }
+    var mockFriendsList = [
+      {
+        aid: 10002,
+        id: 1,
+        nickname: '张三',
+        avatar: require('@/images/default.png'),
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
         }
-        this.data[0].friendsList = res.body.friend_list
-      }
-    })
-
-
-   // this.$fetch(this.data[0].friendsUrl).then((response) => {
-   //    if(response.code == 200){
-   //      for(var i in response.friend_list){
-   //        if(response.friend_list[i].is_online === 1){
-   //          this.data[0].onlineNum += 1
-   //        }
-   //      }
-   //      this.data[0].friendsList = response.friend_list
-   //    }
-   //  })
-
-    // 好友申请列表
-    var vm = this
-    vm.$http({
-      url: this.data[1].ApplyUrl,
-      method: 'jsonp',
-      params: {},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if(res.body.code === 200){
-        this.data[1].ApplyList = res.body.apply_list
-        this.data[1].ApplyNum = res.body.apply_list.length
-        if(res.body.apply_list){
-          this.$store.commit('menustate',{messageNum:this.$store.state.menu.messageNum,applyNum:res.body.apply_list.length})
+      },
+      {
+        aid: 10003,
+        id: 2,
+        nickname: '李四',
+        avatar: require('@/images/default2.jpg'),
+        is_online: 0,
+        playing_status: 1,
+        playing_game_info: {
+          name: '王者荣耀'
+        }
+      },
+      {
+        aid: 10004,
+        id: 3,
+        nickname: '王五',
+        avatar: require('@/images/default.png'),
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        }
+      },
+      {
+        aid: 10006,
+        id: 4,
+        nickname: '赵六',
+        avatar: require('@/images/default2.jpg'),
+        is_online: 1,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        }
+      },
+      {
+        aid: 10007,
+        id: 5,
+        nickname: '钱七',
+        avatar: require('@/images/default.png'),
+        is_online: 0,
+        playing_status: 0,
+        playing_game_info: {
+          name: ''
+        }
+      },
+      {
+        aid: 10008,
+        id: 6,
+        nickname: '孙八',
+        avatar: require('@/images/default2.jpg'),
+        is_online: 1,
+        playing_status: 1,
+        playing_game_info: {
+          name: '和平精英'
         }
       }
-    })
+    ]
 
-    // this.$fetch(this.data[1].ApplyUrl).then((response) => {
-    //   if(response.code == 200){
-    //     this.data[1].ApplyList = response.apply_list
-    //     this.data[1].ApplyNum = response.apply_list.length
-    //     if(response.apply_list){
-    //       this.$store.commit('menustate',{messageNum:this.$store.state.menu.messageNum,applyNum:response.apply_list.length})
-    //     }
-        
-    //   }
-    // })
+    var onlineNum = 0
+    for(var i in mockFriendsList){
+      if(mockFriendsList[i].is_online !== 0){
+        onlineNum += 1
+      }
+    }
+    this.data[0].friendsList = mockFriendsList
+    this.data[0].onlineNum = onlineNum
+
+    var mockApplyList = [
+      {
+        aid: 10009,
+        id: 101,
+        nickname: '新用户A',
+        avatar: require('@/images/default.png')
+      },
+      {
+        aid: 10010,
+        id: 102,
+        nickname: '新用户B',
+        avatar: require('@/images/default2.jpg')
+      }
+    ]
+
+    this.data[1].ApplyList = mockApplyList
+    this.data[1].ApplyNum = mockApplyList.length
+
+    this.$store.commit('menustate',{messageNum: this.$store.state.menu.messageNum, applyNum: mockApplyList.length})
   },
   created: function () {
     this.clickList()
