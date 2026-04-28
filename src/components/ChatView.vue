@@ -3,7 +3,7 @@
     <navBar></navBar>
     <div class="ChatViewCont" v-show="chatData.nickname != 'default'"  :otheraid="chatData.aid">
        <div class="ChatViewContMenu">
-         <span class="userNameClick" @click="viewUserProfile(chatData)">{{chatData.nickname}}</span>
+         <span class="userNameClick" @click="viewUserProfile(chatData)" title="点击查看用户资料">{{chatData.nickname}}</span>
          <em v-if="chatData.playing_status != 0">正在玩：{{chatData.playing_status != 0 && chatData.nickname != 'default' ? chatData.playing_game_info.name : ''}}</em>
        </div>
        <div class="ChatViewContWarp">
@@ -12,7 +12,7 @@
                 <li :class="list.is_type" v-for="(list,index) in messageList">
                     <p class="chatTime" v-if="list.time">{{list.time}}</p>
                     <div class="chatStrip clearfix">
-                       <div class="chatUserImg" @click="viewUserInfo(list, index)">
+                       <div class="chatUserImg" @click="viewUserInfo(list, index)" title="点击查看用户信息">
                           <img :src="list.avatar" class="avatarClick"/>
                        </div>
                        <div class="chatText">{{list.text}}</div>

@@ -19,8 +19,26 @@
   	}
   	.userNameClick{
   		cursor: pointer;
+  		transition: all 0.2s ease;
+  		position: relative;
+  		padding: 2px 8px;
+  		border-radius: 4px;
+  		&::after{
+  			content: '';
+  			position: absolute;
+  			bottom: -2px;
+  			left: 0;
+  			width: 0;
+  			height: 2px;
+  			background: rgb(0, 170, 255);
+  			transition: width 0.3s ease;
+  		}
   		&:hover{
   			color: rgb(0, 170, 255);
+  			background: rgba(0, 170, 255, 0.08);
+  			&::after{
+  				width: 100%;
+  			}
   		}
   	}
   	em{
@@ -87,9 +105,12 @@
   				border-radius:50%;
   				overflow:hidden;
   				cursor: pointer;
-  				transition: transform 0.2s ease;
+  				transition: all 0.2s ease;
+  				border: 2px solid transparent;
   				&:hover{
-  					transform: scale(1.05);
+  					transform: scale(1.1);
+  					border-color: rgb(0, 170, 255);
+  					box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2), 0 2px 8px rgba(0, 170, 255, 0.3);
   				}
   				img{
   					// max-height:100%;
