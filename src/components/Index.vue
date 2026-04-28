@@ -28,6 +28,7 @@
     <RulePop v-show="$store.state.rule.status === true"></RulePop>
     <UserInfoPop></UserInfoPop>
     <UserProfile></UserProfile>
+    <ChatMorePop></ChatMorePop>
   </div>
 </template>
 <script>
@@ -37,6 +38,7 @@ import Contacts from './Contacts.vue'
 import AddContacts from './AddContacts.vue'
 import UserInfoPop from './UserInfoPop.vue'
 import UserProfile from './UserProfile.vue'
+import ChatMorePop from './ChatMorePop.vue'
 import store from '@/store/index.js'
 export default {
   name: 'Index',
@@ -46,7 +48,8 @@ export default {
     Contacts: Contacts,
     AddContacts: AddContacts,
     UserInfoPop: UserInfoPop,
-    UserProfile: UserProfile
+    UserProfile: UserProfile,
+    ChatMorePop: ChatMorePop
   },
   data () {
     return {

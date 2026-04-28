@@ -5,6 +5,11 @@
        <div class="ChatViewContMenu">
          <span class="userNameClick" @click="viewUserProfile(chatData)" title="点击查看用户资料">{{chatData.nickname}}</span>
          <em v-if="chatData.playing_status != 0">正在玩：{{chatData.playing_status != 0 && chatData.nickname != 'default' ? chatData.playing_game_info.name : ''}}</em>
+         <div class="moreBtn" @click="openMoreMenu" title="更多">
+           <span class="dot"></span>
+           <span class="dot"></span>
+           <span class="dot"></span>
+         </div>
        </div>
        <div class="ChatViewContWarp">
           <div class="v_a">
@@ -217,6 +222,12 @@ export default {
       this.$store.commit('userProfileState', {
         show: true,
         userInfo: userInfo || this.chatData
+      })
+    },
+    openMoreMenu:function(){
+      this.$store.commit('chatMorePopState', {
+        show: true,
+        userInfo: this.chatData
       })
     }
   },

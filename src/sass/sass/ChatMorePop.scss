@@ -1,0 +1,272 @@
+.ChatMorePop {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+.pop {
+  position: absolute;
+  min-width: 300px;
+  min-height: 450px;
+  max-width: 350px;
+  max-height: 550px;
+  border: 1px solid #1a1a1a;
+  margin: 0 auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  
+  h3 {
+    position: relative;
+    font-weight: normal;
+    height: 44px;
+    line-height: 44px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-family: "Microsoft YaHei";
+    color: #b3b5c7;
+    background: #191b2e;
+    text-align: center;
+    margin: 0;
+    
+    .close {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background: url(../../images/navBarClose.png) no-repeat center;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+      
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+  
+  .cont {
+    padding: 0;
+    max-height: 480px;
+    overflow-y: auto;
+    
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 2px;
+    }
+  }
+  
+  .userHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px 20px;
+    background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+    
+    .userAvatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    
+    .userName {
+      margin-top: 12px;
+      font-size: 18px;
+      font-family: "Microsoft YaHei";
+      color: #404040;
+      font-weight: 600;
+    }
+  }
+  
+  .viewChatHistory {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f0f2f5;
+    
+    &:hover {
+      background-color: #f5f7fa;
+    }
+    
+    .icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+      background: url(../../images/message.png) no-repeat center;
+      background-size: contain;
+      opacity: 0.6;
+    }
+    
+    .text {
+      flex: 1;
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #404040;
+    }
+    
+    .arrow {
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid #b3b3b3;
+      border-right: 2px solid #b3b3b3;
+      transform: rotate(45deg);
+      transition: border-color 0.2s ease;
+    }
+    
+    &:hover .arrow {
+      border-color: #00aaff;
+    }
+  }
+  
+  .options {
+    padding: 8px 0;
+    border-bottom: 8px solid #f5f7fa;
+    
+    .optionItem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: #f5f7fa;
+      }
+      
+      .optionText {
+        font-size: 14px;
+        font-family: "Microsoft YaHei";
+        color: #404040;
+      }
+      
+      .switch {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        background-color: #e0e3e8;
+        border-radius: 12px;
+        transition: background-color 0.3s ease;
+        
+        .switchCircle {
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 20px;
+          height: 20px;
+          background-color: #fff;
+          border-radius: 50%;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+          transition: transform 0.3s ease;
+        }
+        
+        &.active {
+          background-color: #00aaff;
+          
+          .switchCircle {
+            transform: translateX(20px);
+          }
+        }
+      }
+    }
+  }
+  
+  .actionButtons {
+    padding: 16px 20px;
+    border-bottom: 8px solid #f5f7fa;
+    
+    .clearChatBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #ff6b6b;
+      background-color: #fff5f5;
+      border: 1px solid #ffcccc;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background-color: #ffeded;
+        border-color: #ff9999;
+      }
+      
+      &:active {
+        background-color: #ffe0e0;
+      }
+    }
+  }
+  
+  .dangerZone {
+    padding: 16px 20px 24px;
+    
+    .deleteFriendBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #fff;
+      background-image: linear-gradient(0deg, #ff4757 0%, #ff6b81 100%);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background-image: linear-gradient(0deg, #ff3344 0%, #ff5566 100%);
+      }
+      
+      &:active {
+        background-image: linear-gradient(0deg, #e62e3c 0%, #dd4455 100%);
+      }
+    }
+  }
+}
+
+.divMask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.4);
+}
