@@ -5,13 +5,16 @@
         <img :src="data.info.avatar"/>
       </div>
       <ul class="menuList">
-        <li :class="['message',{'current':$store.state.menu.cause === true && $store.state.menu.other === false}]" @click="$store.commit('menustate',{type:true,flag:false,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
+        <li :class="['message',{'current':$store.state.menu.cause === true && $store.state.menu.other === false && $store.state.menu.moments === false}]" @click="$store.commit('menustate',{type:true,flag:false,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
            <div class="icon"></div>
            <span class="messageNum" v-show="$store.state.menu.messageNum > 0">{{$store.state.menu.messageNum > 99 ? '99+' : $store.state.menu.messageNum}}</span>
         </li>
-        <li :class="['friends',{'current':$store.state.menu.cause === false && $store.state.menu.other === false}]" @click="$store.commit('menustate',{type:false,flag:false,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
+        <li :class="['friends',{'current':$store.state.menu.cause === false && $store.state.menu.other === false && $store.state.menu.moments === false}]" @click="$store.commit('menustate',{type:false,flag:false,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
            <div class="icon"></div>
            <span class="messageNum" v-show="$store.state.menu.applyNum > 0">{{$store.state.menu.applyNum > 99 ? '99+' : $store.state.menu.applyNum}}</span>
+        </li>
+        <li :class="['moments',{'current':$store.state.menu.moments === true}]" @click="$store.commit('menustate',{moments:true,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
+           <div class="icon"></div>
         </li>
       </ul>
       <ul class="otherList">
@@ -21,9 +24,10 @@
       </ul>
     </div>
     <div class="Content" id="Content">
-      <Chat v-show="$store.state.menu.cause === true && $store.state.menu.other === false"></Chat>
-      <Contacts v-show="$store.state.menu.cause === false && $store.state.menu.other === false"></Contacts>
-      <AddContacts v-show="$store.state.menu.other === true && $store.state.menu.cause === false "></AddContacts>
+      <Chat v-show="$store.state.menu.cause === true && $store.state.menu.other === false && $store.state.menu.moments === false"></Chat>
+      <Contacts v-show="$store.state.menu.cause === false && $store.state.menu.other === false && $store.state.menu.moments === false"></Contacts>
+      <AddContacts v-show="$store.state.menu.other === true && $store.state.menu.cause === false"></AddContacts>
+      <Moments v-show="$store.state.menu.moments === true"></Moments>
     </div>
     <RulePop v-show="$store.state.rule.status === true"></RulePop>
     <UserInfoPop></UserInfoPop>
@@ -39,6 +43,7 @@ import AddContacts from './AddContacts.vue'
 import UserInfoPop from './UserInfoPop.vue'
 import UserProfile from './UserProfile.vue'
 import ChatMorePop from './ChatMorePop.vue'
+import Moments from './Moments.vue'
 import store from '@/store/index.js'
 export default {
   name: 'Index',
@@ -49,7 +54,8 @@ export default {
     AddContacts: AddContacts,
     UserInfoPop: UserInfoPop,
     UserProfile: UserProfile,
-    ChatMorePop: ChatMorePop
+    ChatMorePop: ChatMorePop,
+    Moments: Moments
   },
   data () {
     return {
