@@ -244,8 +244,65 @@
 .ChatView .ChatViewContEditer {
   height: 146px;
   background: #fff;
+  position: relative;
+  transition: height 0.3s ease;
 }
-/* line 189, ../sass/ChatView.scss */
+/* line 192, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer.hasQuote {
+  height: 190px;
+}
+/* line 196, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 15px;
+  background: #f0f7ff;
+  border-left: 3px solid #00aaff;
+  border-bottom: 1px solid #e6f0ff;
+}
+/* line 205, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar .quoteContent {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+/* line 211, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar .quoteName {
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #00aaff;
+  font-weight: 500;
+  margin-right: 8px;
+}
+/* line 219, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar .quoteText {
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* line 227, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar .quoteClose {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  border-radius: 50%;
+}
+/* line 239, ../sass/ChatView.scss */
+.ChatView .ChatViewContEditer .quoteBar .quoteClose:hover {
+  color: #ff4757;
+  background: rgba(255, 71, 87, 0.1);
+}
+/* line 245, ../sass/ChatView.scss */
 .ChatView .ChatViewContEditer .edMenu {
   width: 100%;
   height: 18px;
