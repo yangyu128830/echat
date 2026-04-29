@@ -1,0 +1,606 @@
+.Favorites {
+  position: relative;
+  float: left;
+  width: 100%;
+  height: 100%;
+}
+
+.FavoritesBox {
+  position: relative;
+  float: left;
+  width: 261px;
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid #e6e8eb;
+}
+
+.Favorites .ChatSerch {
+  padding: 15px 15px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.Favorites .ChatSerchInput {
+  width: 100%;
+  height: 32px;
+  line-height: 32px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 16px;
+  background: #f7f9fa;
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #404040;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.Favorites .ChatSerchInput:focus {
+  background: #f0f2f5;
+}
+
+.Favorites .ChatSerchInput::placeholder {
+  color: #b3b3b3;
+}
+
+.FavoritesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  border-bottom: 1px solid #f0f2f5;
+  background: #fafbfc;
+}
+
+.FavoritesHeader .favoritesCount,
+.FavoritesHeader .favoritesSize {
+  font-size: 12px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+}
+
+.Favorites .ChatList {
+  height: calc(100% - 100px);
+  overflow: hidden;
+}
+
+.Favorites .myFavorites {
+  height: 100%;
+}
+
+.Favorites .myFavorites .title {
+  padding: 10px 15px;
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+  background: #fafbfc;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.Favorites .myFavoritesList {
+  height: calc(100% - 40px);
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.Favorites .myFavoritesList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.Favorites .myFavoritesList::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.Favorites .myFavoritesList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.Favorites .ulwrapper {
+  width: 100%;
+}
+
+.Favorites .ulwrapper ul {
+  width: 100%;
+}
+
+.Favorites .ulwrapper li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid #f5f7fa;
+}
+
+.Favorites .ulwrapper li:hover {
+  background: #f5f7fa;
+}
+
+.Favorites .ulwrapper li:hover .favoriteActions {
+  opacity: 1;
+}
+
+.Favorites .ulwrapper li:last-child {
+  border-bottom: none;
+}
+
+.Favorites .favoriteHd {
+  margin-right: 12px;
+}
+
+.Favorites .favoriteHdImg {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.Favorites .favoriteHdImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Favorites .favoriteInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.Favorites .favoriteInfoA {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.Favorites .favoriteInfoA .name {
+  font-size: 14px;
+  font-family: "Microsoft YaHei";
+  color: #404040;
+  font-weight: 500;
+}
+
+.Favorites .favoriteInfoA .favoriteTime {
+  font-size: 12px;
+  font-family: "Microsoft YaHei";
+  color: #b3b3b3;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.Favorites .favoriteInfoB {
+  overflow: hidden;
+}
+
+.Favorites .favoriteInfoB .favoriteText {
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+  line-height: 1.5;
+}
+
+.Favorites .favoriteActions {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  margin-left: 8px;
+}
+
+.Favorites .favoriteActions .actionBtn {
+  width: 18px;
+  height: 18px;
+  margin-left: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: opacity 0.15s ease;
+}
+
+.Favorites .favoriteActions .actionBtn:hover {
+  opacity: 0.8;
+}
+
+.Favorites .favoriteActions .actionBtn:first-child {
+  margin-left: 0;
+}
+
+.Favorites .favoriteActions .actionBtn.copy {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #999;
+  border-radius: 2px;
+  position: relative;
+}
+
+.Favorites .favoriteActions .actionBtn.copy::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #999;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.Favorites .favoriteActions .actionBtn.forward {
+  width: 14px;
+  height: 12px;
+  position: relative;
+}
+
+.Favorites .favoriteActions .actionBtn.forward::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid #999;
+}
+
+.Favorites .favoriteActions .actionBtn.forward::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 8px;
+  height: 4px;
+  background: #999;
+}
+
+.Favorites .favoriteActions .actionBtn.delete {
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+
+.Favorites .favoriteActions .actionBtn.delete::before,
+.Favorites .favoriteActions .actionBtn.delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #999;
+  transform-origin: center;
+}
+
+.Favorites .favoriteActions .actionBtn.delete::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.Favorites .favoriteActions .actionBtn.delete::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.Favorites .noFavorites {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.Favorites .noFavorites p {
+  font-size: 14px;
+  font-family: "Microsoft YaHei";
+  color: #b3b3b3;
+  line-height: 1.8;
+}
+
+.FavoritesView {
+  position: absolute;
+  left: 261px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: #f7f9fa;
+  border-left: 1px solid #e6e8eb;
+}
+
+.FavoritesViewHeader {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #e6e8eb;
+}
+
+.FavoritesViewHeader .backBtn {
+  font-size: 16px;
+  font-family: "Microsoft YaHei";
+  color: #00aaff;
+  cursor: pointer;
+  margin-right: 20px;
+  transition: color 0.15s ease;
+}
+
+.FavoritesViewHeader .backBtn:hover {
+  color: #0088cc;
+}
+
+.FavoritesViewHeader .viewTitle {
+  font-size: 16px;
+  font-family: "Microsoft YaHei";
+  color: #404040;
+  font-weight: 500;
+}
+
+.FavoritesViewContent {
+  padding: 30px;
+  height: calc(100% - 44px);
+  overflow-y: auto;
+}
+
+.FavoritesViewContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.FavoritesViewContent::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.FavoritesViewContent .favoriteDetail {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.FavoritesViewContent .detailAvatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 20px;
+}
+
+.FavoritesViewContent .detailAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.FavoritesViewContent .detailInfo {
+  flex: 1;
+}
+
+.FavoritesViewContent .detailName {
+  font-size: 18px;
+  font-family: "Microsoft YaHei";
+  color: #404040;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.FavoritesViewContent .detailTime {
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.FavoritesViewContent .detailTime:last-child {
+  margin-bottom: 0;
+}
+
+.FavoritesViewContent .detailText {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.FavoritesViewContent .detailText .textLabel {
+  font-size: 14px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.FavoritesViewContent .detailText .textContent {
+  font-size: 15px;
+  font-family: "Microsoft YaHei";
+  color: #404040;
+  line-height: 1.8;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.FavoritesViewContent .detailActions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.FavoritesViewContent .detailActions .actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-family: "Microsoft YaHei";
+}
+
+.FavoritesViewContent .detailActions .actionBtn .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  position: relative;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.copyBtn {
+  background: #f0f7ff;
+  color: #00aaff;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.copyBtn .icon {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #00aaff;
+  border-radius: 2px;
+  position: relative;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.copyBtn .icon::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #00aaff;
+  border-radius: 2px;
+  background: #f0f7ff;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.copyBtn:hover {
+  background: #e0f0ff;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.forwardBtn {
+  background: #f0fff4;
+  color: #00cc66;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.forwardBtn .icon {
+  width: 14px;
+  height: 12px;
+  position: relative;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.forwardBtn .icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid #00cc66;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.forwardBtn .icon::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 8px;
+  height: 4px;
+  background: #00cc66;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.forwardBtn:hover {
+  background: #e0ffe8;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn {
+  background: #fff5f5;
+  color: #ff4757;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn .icon {
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn .icon::before,
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn .icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #ff4757;
+  transform-origin: center;
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn .icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn .icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.FavoritesViewContent .detailActions .actionBtn.deleteBtn:hover {
+  background: #ffe8e8;
+}
+
+.FavoritesEmpty {
+  position: absolute;
+  left: 261px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f7f9fa;
+}
+
+.FavoritesEmpty .emptyIcon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  position: relative;
+  opacity: 0.5;
+}
+
+.FavoritesEmpty .emptyIcon::before,
+.FavoritesEmpty .emptyIcon::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  width: 40px;
+  height: 60px;
+  background: #ccc;
+  border-radius: 40px 40px 0 0;
+}
+
+.FavoritesEmpty .emptyIcon::before {
+  left: 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.FavoritesEmpty .emptyIcon::after {
+  left: 40px;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+.FavoritesEmpty .emptyText {
+  font-size: 16px;
+  font-family: "Microsoft YaHei";
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.FavoritesEmpty .emptyTip {
+  font-size: 13px;
+  font-family: "Microsoft YaHei";
+  color: #b3b3b3;
+}
+
+.textHidden {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

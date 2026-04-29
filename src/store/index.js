@@ -10,6 +10,7 @@ import peinfo from './peinfo.js'
 import recordlist from './recordlist.js'
 import realchat from './realchat.js'
 import userinfo from './userinfo.js'
+import favorites from './favorites.js'
 export default new vuex.Store({
     modules:{
     	menu:menustore,
@@ -18,6 +19,7 @@ export default new vuex.Store({
     	peinfo:peinfo,
     	record:recordlist,
     	realchat:realchat,
-    	userinfo:userinfo
+    	userinfo:userinfo,
+    	favorites:favorites
     }
 })

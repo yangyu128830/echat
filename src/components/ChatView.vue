@@ -14,7 +14,7 @@
        <div class="ChatViewContWarp">
           <div class="v_a">
              <ul class="a_b">
-                <li :class="list.is_type" v-for="(list,index) in messageList">
+                <li :class="list.is_type" v-for="(list,index) in messageList" @contextmenu.prevent="showContextMenu($event, list, index)">
                     <p class="chatTime" v-if="list.time">{{list.time}}</p>
                     <div class="chatStrip clearfix">
                        <div class="chatUserImg" @click="viewUserInfo(list, index)" title="点击查看用户信息">
@@ -27,7 +27,14 @@
              </ul>
           </div>
        </div>
-       <div class="ChatViewContEditer">
+       <div class="ChatViewContEditer" :class="{'hasQuote': quotedMessage}">
+          <div class="quoteBar" v-if="quotedMessage">
+            <div class="quoteContent">
+              <span class="quoteName">{{quotedMessage.nickname || (quotedMessage.is_type === 'isSelf' ? '我' : '对方')}}</span>
+              <span class="quoteText">{{quotedMessage.text}}</span>
+            </div>
+            <span class="quoteClose" @click="cancelQuote">×</span>
+          </div>
           <div class="edMenu">
              <div class="edMenuIcon face" v-if="false"></div>
              <div class="edMenuIcon image"  v-if="false">
@@ -84,6 +91,7 @@ export default {
     return {
       tshow:this.sendMsg,
       messageList:[],
+      quotedMessage: null,
       data:{
         sendmessageUrl:'http://stoneapi.snail.com/v2/user/friend/send-text-message',
         peoinfo:[],
@@ -229,6 +237,35 @@ export default {
         show: true,
         userInfo: this.chatData
       })
+    },
+    showContextMenu:function(event, list, index){
+      var messageInfo = $.extend(true, {}, list)
+      messageInfo.index = index
+      messageInfo.chatData = this.chatData
+      
+      var menuWidth = 150
+      var menuHeight = 250
+      var windowWidth = window.innerWidth
+      var windowHeight = window.innerHeight
+      
+      var x = event.clientX + 10
+      var y = event.clientY + 10
+      
+      if (x + menuWidth > windowWidth) {
+        x = event.clientX - menuWidth - 10
+      }
+      if (y + menuHeight > windowHeight) {
+        y = event.clientY - menuHeight - 10
+      }
+      
+      this.$store.commit('contextMenuState', {
+        show: true,
+        position: { x: x, y: y },
+        messageInfo: messageInfo
+      })
+    },
+    cancelQuote:function(){
+      this.quotedMessage = null
     }
   },
   mounted(){
@@ -236,6 +273,33 @@ export default {
     this.$fetch(this.getTimeUrl).then((response) => {
       if(response.code === 200){
         this.nowtime = this.time(parseInt(response.timestamp),'hm')
+      }
+    })
+    
+    var _this = this
+    this.$store.subscribe(function(mutation, state) {
+      if (mutation.type === 'quoteMessage') {
+        if (mutation.payload.chatData && 
+            mutation.payload.chatData.aid === _this.chatData.aid) {
+          _this.quotedMessage = mutation.payload.message
+          _this.quotedMessage.nickname = _this.chatData.nickname
+          $('.edContWarp').focus()
+        }
+      }
+      if (mutation.type === 'deleteMessage') {
+        if (mutation.payload.chatData && 
+            mutation.payload.chatData.aid === _this.chatData.aid) {
+          var index = mutation.payload.index
+          if (index !== undefined && index >= 0) {
+            _this.messageList.splice(index, 1)
+            
+            var list = {
+              "session_id": _this.chatData.session_id,
+              "messages": _this.messageList
+            }
+            _this.$store.commit('chatrecordstate', {data: list})
+          }
+        }
       }
     })
   },

@@ -1,0 +1,79 @@
+.ContextMenu {
+  position: absolute;
+  z-index: 99999;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  min-width: 150px;
+  overflow: hidden;
+  
+  .menuList {
+    padding: 6px 0;
+  }
+  
+  .menuItem {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    
+    &:hover {
+      background-color: #f5f7fa;
+      
+      &.delete {
+        background-color: #fff5f5;
+      }
+    }
+    
+    &.delete {
+      .icon {
+        background-position: -80px 0;
+      }
+      
+      .text {
+        color: #ff4757;
+      }
+      
+      &:hover .icon {
+        background-position: -80px -20px;
+      }
+    }
+    
+    .icon {
+      width: 16px;
+      height: 16px;
+      margin-right: 10px;
+      background: url(../../images/contextMenuIcons.png) no-repeat;
+      background-size: 100px 40px;
+      transition: background-position 0.15s ease;
+    }
+    
+    &:hover .icon {
+      background-position-y: -20px;
+    }
+    
+    .icon.copy {
+      background-position: 0 0;
+    }
+    
+    .icon.quote {
+      background-position: -20px 0;
+    }
+    
+    .icon.forward {
+      background-position: -40px 0;
+    }
+    
+    .icon.favorite {
+      background-position: -60px 0;
+    }
+    
+    .text {
+      font-size: 14px;
+      font-family: "Microsoft YaHei";
+      color: #404040;
+      line-height: 1.5;
+    }
+  }
+}
