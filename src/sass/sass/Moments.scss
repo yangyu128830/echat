@@ -1,225 +1,361 @@
 .Moments{
   position:relative;
   width:100%;
-  height:100%;
-  background:#f5f6f7;
-  overflow:hidden;
-  .MomentsHeader{
-    position:relative;
-    width:100%;
-    height:200px;
-    overflow:hidden;
-    .bgImage{
-      width:100%;
-      height:100%;
-      background:url(../../images/bg.png) no-repeat center center;
-      background-size:cover;
-    }
-    .userInfo{
-      position:absolute;
-      right:30px;
-      bottom:20px;
-      height:80px;
-      .avatar{
-        float:right;
-        width:70px;
-        height:70px;
+  height:638px;
+  min-height:638px;
+  .MomentsSidebar{
+    position:absolute;
+    left:0;
+    top:0;
+    width:260px;
+    height:100%;
+    min-height:638px;
+    border-right:1px solid #e1e2e6;
+    background:#f0f2f5;
+    user-select:none;
+    z-index:2;
+    .MomentsHeader{
+      padding:20px 15px;
+      border-bottom:1px solid #e1e2e6;
+      .userAvatar{
+        float:left;
+        width:50px;
+        height:50px;
         border-radius:4px;
         overflow:hidden;
-        border:2px solid #fff;
-        box-shadow:0 2px 10px rgba(0,0,0,0.3);
+        margin-right:12px;
         img{
           width:100%;
           height:100%;
         }
       }
-      .nickname{
-        float:right;
-        margin-right:15px;
-        margin-top:30px;
-        font-size:20px;
-        font-family:"Microsoft YaHei";
-        color:#fff;
-        text-shadow:0 1px 3px rgba(0,0,0,0.5);
+      .userInfo{
+        float:left;
+        padding-top:5px;
+        .nickname{
+          display:block;
+          font-size:15px;
+          font-family:"Microsoft YaHei";
+          color:#333;
+          font-weight:bold;
+          margin-bottom:4px;
+        }
+        .momentsTitle{
+          display:block;
+          font-size:12px;
+          font-family:"Microsoft YaHei";
+          color:#999;
+        }
+      }
+    }
+    .MomentsNav{
+      padding:10px 0;
+      .navItem{
+        padding:12px 20px;
+        cursor:pointer;
+        transition:all 0.2s ease;
+        &:hover{
+          background:#e5e7eb;
+        }
+        &.active{
+          background:#dfe4e9;
+          border-left:3px solid #00aaff;
+          .navText{
+            color:#00aaff;
+            font-weight:bold;
+          }
+        }
+        .navIcon{
+          display:inline-block;
+          width:18px;
+          height:18px;
+          vertical-align:middle;
+          margin-right:10px;
+          &.allIcon{
+            background:url(../../images/friends.png) no-repeat center center;
+            background-size:contain;
+            opacity:0.6;
+          }
+          &.selfIcon{
+            background:url(../../images/m.png) no-repeat center center;
+            background-size:contain;
+            opacity:0.6;
+          }
+        }
+        .navText{
+          display:inline-block;
+          vertical-align:middle;
+          font-size:14px;
+          font-family:"Microsoft YaHei";
+          color:#666;
+        }
       }
     }
   }
-  .MomentsList{
-    width:100%;
-    height:calc(100% - 200px);
-    overflow-y:auto;
-    &::-webkit-scrollbar{
-       width: 5px;     
-       height: 4px;
-    }
-    &::-webkit-scrollbar-thumb {
-        border-radius: 5px;
-        -webkit-box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
-        background: rgba(0,0,0,0.2);
-    }
-    &:hover{
-      &::-webkit-scrollbar-track {
-          -webkit-box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
-          border-radius: 0;
-          background: rgba(0,0,0,0.1);
-      }
-    }
-    .momentItem{
+  .MomentsContent{
+    position:absolute;
+    top:0;
+    left:0;
+    padding-left:261px;
+    width:608px;
+    height:638px;
+    background:#fff;
+    .MomentsContentHeader{
       position:relative;
-      padding:15px 20px;
-      border-bottom:1px solid #e5e5e5;
-      background:#fff;
-      &.isSelf{
-        background:#fafafa;
-        .momentUserInfo{
-          .nickname{
-            color:#12b7f5;
-          }
+      width:100%;
+      height:49px;
+      line-height:49px;
+      padding:0 20px;
+      border-bottom:1px solid #e1e2e6;
+      box-sizing:border-box;
+      .title{
+        font-size:16px;
+        font-family:"Microsoft YaHei";
+        color:#333;
+        font-weight:bold;
+      }
+      .subTitle{
+        font-size:12px;
+        font-family:"Microsoft YaHei";
+        color:#999;
+        margin-left:10px;
+      }
+    }
+    .MomentsListWrap{
+      width:100%;
+      height:589px;
+      overflow:hidden;
+      overflow-y:auto;
+      &::-webkit-scrollbar{
+         width: 5px;     
+         height: 4px;
+      }
+      &::-webkit-scrollbar-thumb {
+          border-radius: 5px;
+          -webkit-box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+          background: rgba(0,0,0,0.2);
+      }
+      &:hover{
+        &::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+            border-radius: 0;
+            background: rgba(0,0,0,0.1);
         }
       }
-      .momentAvatar{
-        position:absolute;
-        left:20px;
-        top:15px;
-        width:42px;
-        height:42px;
-        border-radius:4px;
-        overflow:hidden;
-        img{
-          width:100%;
-          height:100%;
-        }
-      }
-      .momentContent{
-        margin-left:60px;
-        .momentUserInfo{
-          margin-bottom:8px;
-          .nickname{
-            font-size:14px;
-            font-family:"Microsoft YaHei";
-            color:#576b95;
-            font-weight:bold;
+      .MomentsList{
+        width:100%;
+        min-height:589px;
+        .momentItem{
+          position:relative;
+          padding:15px 20px;
+          border-bottom:1px solid #f0f0f0;
+          transition:background 0.2s ease;
+          &:hover{
+            background:#fafafa;
           }
-          .momentTime{
-            float:right;
-            font-size:12px;
-            font-family:"Arial";
-            color:#999;
-            margin-top:2px;
+          &.isSelf{
+            background:#f8fbff;
+            .momentUserInfo .nickname{
+              color:#00aaff;
+            }
           }
-        }
-        .momentText{
-          font-size:14px;
-          font-family:"Microsoft YaHei";
-          color:#333;
-          line-height:1.6;
-          margin-bottom:10px;
-          word-break:break-word;
-        }
-        .momentImages{
-          margin-bottom:10px;
-          overflow:hidden;
-          .imageItem{
-            float:left;
-            width:80px;
-            height:80px;
-            margin-right:8px;
-            margin-bottom:8px;
+          .momentAvatar{
+            position:absolute;
+            left:20px;
+            top:15px;
+            width:42px;
+            height:42px;
             border-radius:4px;
             overflow:hidden;
             img{
               width:100%;
               height:100%;
-              object-fit:cover;
             }
           }
-        }
-        .momentActions{
-          position:relative;
-          margin-bottom:8px;
-          .actionItem{
-            display:inline-block;
-            cursor:pointer;
-            font-size:12px;
-            font-family:"Microsoft YaHei";
-            color:#666;
-            padding:4px 12px;
-            border-radius:4px;
-            margin-right:10px;
-            &:hover{
-              background:#f0f0f0;
+          .momentContent{
+            margin-left:55px;
+            .momentUserInfo{
+              margin-bottom:6px;
+              .nickname{
+                font-size:14px;
+                font-family:"Microsoft YaHei";
+                color:#576b95;
+                font-weight:bold;
+              }
+              .momentTime{
+                float:right;
+                font-size:12px;
+                font-family:"Arial";
+                color:#999;
+                margin-top:2px;
+              }
             }
-            .actionIcon{
-              display:inline-block;
-              width:14px;
-              height:14px;
-              vertical-align:middle;
-              margin-right:4px;
-            }
-            &.likeBtn .actionIcon{
-              background:url(../../images/m.png) no-repeat center center;
-              background-size:contain;
-            }
-            &.commentBtn .actionIcon{
-              background:url(../../images/w.png) no-repeat center center;
-              background-size:contain;
-            }
-          }
-        }
-        .momentLikes{
-          background:#f7f7f7;
-          padding:8px 10px;
-          border-radius:4px;
-          margin-bottom:8px;
-          .likeIcon{
-            display:inline-block;
-            width:12px;
-            height:12px;
-            background:url(../../images/m.png) no-repeat center center;
-            background-size:contain;
-            margin-right:4px;
-            vertical-align:middle;
-          }
-          .likeUsers{
-            font-size:12px;
-            font-family:"Microsoft YaHei";
-            color:#576b95;
-            vertical-align:middle;
-          }
-        }
-        .momentComments{
-          margin-bottom:8px;
-          .commentItem{
-            font-size:12px;
-            font-family:"Microsoft YaHei";
-            line-height:1.8;
-            margin-bottom:2px;
-            .commentUser{
-              color:#576b95;
-              font-weight:bold;
-            }
-            .commentText{
+            .momentText{
+              font-size:14px;
+              font-family:"Microsoft YaHei";
               color:#333;
+              line-height:1.6;
+              margin-bottom:10px;
+              word-break:break-word;
+            }
+            .momentImages{
+              margin-bottom:10px;
+              overflow:hidden;
+              .imageItem{
+                float:left;
+                width:80px;
+                height:80px;
+                margin-right:8px;
+                margin-bottom:8px;
+                border-radius:4px;
+                overflow:hidden;
+                border:1px solid #e1e2e6;
+                img{
+                  width:100%;
+                  height:100%;
+                  object-fit:cover;
+                  transition:transform 0.2s ease;
+                }
+                &:hover img{
+                  transform:scale(1.05);
+                }
+              }
+            }
+            .momentActions{
+              position:relative;
+              margin-bottom:8px;
+              padding:6px 0;
+              border-top:1px solid #f0f0f0;
+              border-bottom:1px solid #f0f0f0;
+              .actionItem{
+                display:inline-block;
+                cursor:pointer;
+                font-size:12px;
+                font-family:"Microsoft YaHei";
+                color:#666;
+                padding:4px 12px;
+                border-radius:4px;
+                margin-right:10px;
+                transition:all 0.2s ease;
+                &:hover{
+                  background:#f0f2f5;
+                  color:#00aaff;
+                }
+                &.liked{
+                  color:#00aaff;
+                  .actionIcon{
+                    opacity:1;
+                  }
+                }
+                .actionIcon{
+                  display:inline-block;
+                  width:14px;
+                  height:14px;
+                  vertical-align:middle;
+                  margin-right:4px;
+                  opacity:0.6;
+                }
+                &.likeBtn .actionIcon{
+                  background:url(../../images/m.png) no-repeat center center;
+                  background-size:contain;
+                }
+                &.commentBtn .actionIcon{
+                  background:url(../../images/w.png) no-repeat center center;
+                  background-size:contain;
+                }
+                .actionText{
+                  vertical-align:middle;
+                }
+                .commentCount{
+                  vertical-align:middle;
+                  margin-left:2px;
+                  color:#999;
+                }
+              }
+            }
+            .momentLikes{
+              background:#f7f7f7;
+              padding:8px 10px;
+              border-radius:4px;
+              margin-bottom:8px;
+              .likeIcon{
+                display:inline-block;
+                width:12px;
+                height:12px;
+                background:url(../../images/m.png) no-repeat center center;
+                background-size:contain;
+                margin-right:4px;
+                vertical-align:middle;
+                opacity:0.7;
+              }
+              .likeUsers{
+                font-size:12px;
+                font-family:"Microsoft YaHei";
+                color:#576b95;
+                vertical-align:middle;
+              }
+            }
+            .momentComments{
+              margin-bottom:8px;
+              .commentItem{
+                font-size:12px;
+                font-family:"Microsoft YaHei";
+                line-height:1.8;
+                margin-bottom:2px;
+                padding:4px 6px;
+                background:#fafafa;
+                border-radius:3px;
+                .commentUser{
+                  color:#576b95;
+                  font-weight:bold;
+                }
+                .commentText{
+                  color:#333;
+                }
+              }
+            }
+            .commentInputWrap{
+              margin-top:8px;
+              .commentInput{
+                width:100%;
+                height:32px;
+                padding:0 10px;
+                font-size:13px;
+                font-family:"Microsoft YaHei";
+                color:#333;
+                border:1px solid #ddd;
+                border-radius:4px;
+                background:#fff;
+                box-sizing:border-box;
+                transition:border-color 0.2s ease;
+                &:focus{
+                  border-color:#00aaff;
+                  outline:none;
+                }
+                &::placeholder{
+                  color:#bbb;
+                }
+              }
             }
           }
         }
-        .commentInputWrap{
-          margin-top:8px;
-          .commentInput{
-            width:100%;
-            height:32px;
-            padding:0 10px;
-            font-size:13px;
+        .noMore{
+          text-align:center;
+          padding:40px 20px;
+          color:#999;
+          .noMoreIcon{
+            display:block;
+            width:60px;
+            height:60px;
+            margin:0 auto 15px;
+            background:url(../../images/img.png) no-repeat center center;
+            background-size:contain;
+            opacity:0.3;
+          }
+          .noMoreText{
+            font-size:14px;
             font-family:"Microsoft YaHei";
-            color:#333;
-            border:1px solid #ddd;
-            border-radius:4px;
-            background:#fff;
-            box-sizing:border-box;
-            &:focus{
-              border-color:#12b7f5;
-              outline:none;
-            }
+            color:#999;
           }
         }
       }
