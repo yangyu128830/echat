@@ -1,52 +1,77 @@
 <template>
-  <div class="Moments" id="Moments">
-    <div class="MomentsHeader">
-      <div class="bgImage"></div>
-      <div class="userInfo">
-        <div class="avatar">
+  <div class="Moments clearfix" id="Moments">
+    <div class="MomentsSidebar">
+      <div class="MomentsHeader">
+        <div class="userAvatar">
           <img :src="currentUser.avatar"/>
         </div>
-        <span class="nickname">{{currentUser.nickname}}</span>
+        <div class="userInfo">
+          <span class="nickname">{{currentUser.nickname}}</span>
+          <span class="momentsTitle">我的朋友圈</span>
+        </div>
+      </div>
+      <div class="MomentsNav">
+        <div class="navItem active" @click="filterMoments('all')">
+          <span class="navIcon allIcon"></span>
+          <span class="navText">全部动态</span>
+        </div>
+        <div class="navItem" @click="filterMoments('self')">
+          <span class="navIcon selfIcon"></span>
+          <span class="navText">我的动态</span>
+        </div>
       </div>
     </div>
-    <div class="MomentsList">
-      <div class="momentItem" v-for="(moment, index) in momentsList" :key="moment.id" :class="{'isSelf': moment.isSelf}">
-        <div class="momentAvatar">
-          <img :src="moment.avatar"/>
-        </div>
-        <div class="momentContent">
-          <div class="momentUserInfo">
-            <span class="nickname">{{moment.nickname}}</span>
-            <span class="momentTime">{{moment.createTime}}</span>
-          </div>
-          <div class="momentText" v-if="moment.content">{{moment.content}}</div>
-          <div class="momentImages" v-if="moment.images && moment.images.length > 0">
-            <div class="imageItem" v-for="(img, imgIndex) in moment.images" :key="imgIndex">
-              <img :src="img"/>
+    <div class="MomentsContent">
+      <div class="MomentsContentHeader">
+        <span class="title">朋友圈</span>
+        <span class="subTitle">{{filteredMoments.length}} 条动态</span>
+      </div>
+      <div class="MomentsListWrap">
+        <div class="MomentsList">
+          <div class="momentItem" v-for="(moment, index) in filteredMoments" :key="moment.id" :class="{'isSelf': moment.isSelf}">
+            <div class="momentAvatar">
+              <img :src="moment.avatar"/>
+            </div>
+            <div class="momentContent">
+              <div class="momentUserInfo">
+                <span class="nickname">{{moment.nickname}}</span>
+                <span class="momentTime">{{moment.createTime}}</span>
+              </div>
+              <div class="momentText" v-if="moment.content">{{moment.content}}</div>
+              <div class="momentImages" v-if="moment.images && moment.images.length > 0">
+                <div class="imageItem" v-for="(img, imgIndex) in moment.images" :key="imgIndex">
+                  <img :src="img"/>
+                </div>
+              </div>
+              <div class="momentActions">
+                <span class="actionItem likeBtn" @click="toggleLike(moment)" :class="{'liked': moment.isLiked}">
+                  <span class="actionIcon"></span>
+                  <span class="actionText">{{moment.isLiked ? '已赞' : '点赞'}}</span>
+                </span>
+                <span class="actionItem commentBtn" @click="toggleCommentInput(moment)">
+                  <span class="actionIcon"></span>
+                  <span class="actionText">评论</span>
+                  <span class="commentCount" v-if="moment.comments && moment.comments.length > 0">({{moment.comments.length}})</span>
+                </span>
+              </div>
+              <div class="momentLikes" v-if="moment.likes && moment.likes.length > 0">
+                <span class="likeIcon"></span>
+                <span class="likeUsers">{{moment.likes.join('、')}}</span>
+              </div>
+              <div class="momentComments" v-if="moment.comments && moment.comments.length > 0">
+                <div class="commentItem" v-for="(comment, cIndex) in moment.comments" :key="cIndex">
+                  <span class="commentUser">{{comment.nickname}}：</span>
+                  <span class="commentText">{{comment.content}}</span>
+                </div>
+              </div>
+              <div class="commentInputWrap" v-if="moment.showCommentInput">
+                <input type="text" class="commentInput" v-model="moment.newComment" placeholder="写评论..." @keyup.enter="submitComment(moment)" @blur="hideCommentInput(moment)" ref="commentInput"/>
+              </div>
             </div>
           </div>
-          <div class="momentActions">
-            <span class="actionItem likeBtn" @click="toggleLike(moment)">
-              <span class="actionIcon"></span>
-              <span class="actionText">{{moment.isLiked ? '取消' : '点赞'}}</span>
-            </span>
-            <span class="actionItem commentBtn" @click="toggleCommentInput(moment)">
-              <span class="actionIcon"></span>
-              <span class="actionText">评论</span>
-            </span>
-          </div>
-          <div class="momentLikes" v-if="moment.likes && moment.likes.length > 0">
-            <span class="likeIcon"></span>
-            <span class="likeUsers">{{moment.likes.join('、')}}</span>
-          </div>
-          <div class="momentComments" v-if="moment.comments && moment.comments.length > 0">
-            <div class="commentItem" v-for="(comment, cIndex) in moment.comments" :key="cIndex">
-              <span class="commentUser">{{comment.nickname}}：</span>
-              <span class="commentText">{{comment.content}}</span>
-            </div>
-          </div>
-          <div class="commentInputWrap" v-if="moment.showCommentInput">
-            <input type="text" class="commentInput" v-model="moment.newComment" placeholder="写评论..." @keyup.enter="submitComment(moment)" @blur="hideCommentInput(moment)" ref="commentInput"/>
+          <div class="noMore" v-if="filteredMoments.length === 0">
+            <span class="noMoreIcon"></span>
+            <span class="noMoreText">暂无动态</span>
           </div>
         </div>
       </div>
@@ -58,6 +83,7 @@ export default {
   name: 'Moments',
   data () {
     return {
+      currentFilter: 'all',
       currentUser: {
         aid: 10001,
         nickname: '测试用户',
@@ -180,7 +206,27 @@ export default {
       ]
     }
   },
+  computed: {
+    filteredMoments: function() {
+      if (this.currentFilter === 'self') {
+        return this.momentsList.filter(function(moment) {
+          return moment.isSelf
+        })
+      }
+      return this.momentsList
+    }
+  },
   methods: {
+    filterMoments: function(type) {
+      this.currentFilter = type
+      var navItems = document.querySelectorAll('.MomentsNav .navItem')
+      for (var i = 0; i < navItems.length; i++) {
+        navItems[i].classList.remove('active')
+      }
+      if (event.currentTarget) {
+        event.currentTarget.classList.add('active')
+      }
+    },
     toggleLike: function(moment) {
       if (moment.isLiked) {
         var index = moment.likes.indexOf(this.currentUser.nickname)
