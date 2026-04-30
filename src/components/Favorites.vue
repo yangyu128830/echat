@@ -45,7 +45,7 @@
         </div>
       </div>
     </div>
-    <div class="FavoritesView" v-show="selectedFavorite">
+    <div class="FavoritesView" v-if="selectedFavorite">
       <div class="FavoritesViewHeader">
         <span class="backBtn" @click="closeDetail">← 返回</span>
         <span class="viewTitle">收藏详情</span>

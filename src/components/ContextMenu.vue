@@ -40,6 +40,7 @@ export default {
       this.menuPosition = position
       this.messageInfo = messageInfo
       this.show = true
+      console.log('ContextMenu opened:', messageInfo)
     },
     closeMenu: function() {
       this.show = false
@@ -71,6 +72,12 @@ export default {
         document.body.removeChild(textArea)
       }
       
+      this.$store.commit('rulestate', {
+        type: 'other',
+        status: true,
+        data: { message: '已复制到剪贴板' }
+      })
+      
       this.closeMenu()
     },
     quoteMessage: function() {
@@ -79,6 +86,12 @@ export default {
       this.$store.commit('quoteMessage', {
         message: this.messageInfo,
         chatData: this.messageInfo.chatData
+      })
+      
+      this.$store.commit('rulestate', {
+        type: 'other',
+        status: true,
+        data: { message: '已引用消息，请输入回复内容' }
       })
       
       this.closeMenu()
@@ -138,6 +151,12 @@ export default {
         chatData: this.messageInfo.chatData
       })
       
+      this.$store.commit('rulestate', {
+        type: 'other',
+        status: true,
+        data: { message: '消息已删除' }
+      })
+      
       this.closeMenu()
     }
   },
@@ -145,7 +164,9 @@ export default {
     var _this = this
     
     this.$store.subscribe(function(mutation, state) {
+      console.log('Mutation received:', mutation.type)
       if (mutation.type === 'contextMenuState') {
+        console.log('contextMenuState mutation:', mutation.payload)
         if (mutation.payload.show) {
           _this.openMenu(mutation.payload.position, mutation.payload.messageInfo)
         } else if (mutation.payload.show === false) {
@@ -154,15 +175,12 @@ export default {
       }
     })
     
-    document.addEventListener('click', function() {
+    document.addEventListener('click', function(e) {
       if (_this.show) {
-        _this.closeMenu()
-      }
-    })
-    
-    document.addEventListener('contextmenu', function(e) {
-      if (_this.show) {
-        _this.closeMenu()
+        var menuEl = document.getElementById('ContextMenu')
+        if (menuEl && !menuEl.contains(e.target)) {
+          _this.closeMenu()
+        }
       }
     })
   }
