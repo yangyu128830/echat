@@ -270,9 +270,10 @@
 }
 
 .FavoritesViewContent {
-  padding: 30px;
+  padding: 20px;
   height: calc(100% - 44px);
   overflow-y: auto;
+  box-sizing: border-box;
   
   &::-webkit-scrollbar {
     width: 6px;
@@ -282,12 +283,16 @@
     background: rgba(0, 0, 0, 0.2);
     border-radius: 3px;
   }
+  
+  * {
+    box-sizing: border-box;
+  }
 }
 
 .FavoritesViewContent .favoriteDetail {
   display: flex;
   align-items: center;
-  padding: 20px;
+  padding: 24px;
   background: #fff;
   border-radius: 8px;
   margin-bottom: 20px;
@@ -334,9 +339,10 @@
 .FavoritesViewContent .detailText {
   background: #fff;
   border-radius: 8px;
-  padding: 20px;
+  padding: 24px;
   margin-bottom: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  min-height: 120px;
 }
 
 .FavoritesViewContent .detailText .textLabel {
