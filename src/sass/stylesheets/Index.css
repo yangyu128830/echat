@@ -149,7 +149,62 @@
 .Menu .menuList li.moments:hover div, .Menu .menuList li.moments.current div {
   opacity: 1;
 }
-/* line 133, ../sass/Index.scss */
+/* line 132, ../sass/Index.scss */
+.Menu .menuList li.favorites {
+  height: 20px;
+  width: 20px;
+  padding: 15px 24px;
+}
+/* line 136, ../sass/Index.scss */
+.Menu .menuList li.favorites div {
+  width: 18px;
+  height: 16px;
+  position: relative;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+/* line 143, ../sass/Index.scss */
+.Menu .menuList li.favorites div::before,
+.Menu .menuList li.favorites div::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 14px;
+  background: #fff;
+  border-radius: 9px 9px 0 0;
+}
+/* line 154, ../sass/Index.scss */
+.Menu .menuList li.favorites div::before {
+  left: 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+/* line 160, ../sass/Index.scss */
+.Menu .menuList li.favorites div::after {
+  left: 9px;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+/* line 166, ../sass/Index.scss */
+.Menu .menuList li.favorites:hover, .Menu .menuList li.favorites.current {
+  background: #141626;
+}
+/* line 168, ../sass/Index.scss */
+.Menu .menuList li.favorites:hover::before, .Menu .menuList li.favorites.current::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 50px;
+  border-left: 3px solid #00aaff;
+}
+/* line 177, ../sass/Index.scss */
+.Menu .menuList li.favorites:hover div, .Menu .menuList li.favorites.current div {
+  opacity: 1;
+}
+/* line 184, ../sass/Index.scss */
 .Menu .otherList {
   position: absolute;
   left: 0;
