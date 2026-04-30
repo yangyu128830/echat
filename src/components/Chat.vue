@@ -307,7 +307,7 @@ export default {
     adclick:function(list,index){
       var dom = event.currentTarget,
           chatrecordata = this.$store.state.record.list,
-          messages,
+          messages = null,
           DeTemp = {"session_id":list.session_id,messages:[]};
       $(".Chat .ulwrapper li").removeClass('current');
       $(dom).addClass('current');
@@ -318,7 +318,9 @@ export default {
              messages = chatrecordata[i].messages
           }
         }
-        list.messages = $.extend(true, [], messages)
+        if(messages){
+          list.messages = $.extend(true, [], messages)
+        }
       }else{
         if(list.messages){
           DeTemp.messages = list.messages
@@ -510,6 +512,13 @@ export default {
     this.$store.commit('menustate',{messageNum: 9, applyNum: 2})
 
     this.oldDate = this.time(Math.floor(Date.now() / 1000), 'qt')
+
+    if(mockChatList[0]){
+      this.chatData = $.extend(true, [], mockChatList[0])
+      this.isDefault = true
+      this.sendMsg = true
+      this.isAid = mockChatList[0].aid
+    }
   },
   created: function () {
     // $(window).resize(function(){

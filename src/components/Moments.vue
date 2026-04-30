@@ -1,7 +1,7 @@
 <template>
   <div class="Moments clearfix" id="Moments">
     <div class="MomentsSidebar">
-      <div class="MomentsHeader">
+      <div class="MomentsHeader clearfix">
         <div class="userAvatar">
           <img :src="currentUser.avatar"/>
         </div>
