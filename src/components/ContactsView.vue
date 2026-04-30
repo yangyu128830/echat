@@ -1,81 +1,102 @@
 <template>
   <div :class="['ContactsView clearfix',{'defaultState':isDefault == false}]">
     <navBar></navBar>
-    <div class="ContactsViewCont">
-      <div class="infoDetail" v-if="isDefault && currentData[0]" :userAid="currentData[0].aid">
-        <div class="userCard">
-          <div class="userAvatar">
-            <img :src="currentData[0].avatar || defaultAvatar"/>
-          </div>
-          <div class="userInfo">
-            <div class="userName">{{ currentData[0].nickname }}</div>
-            <div class="userAbout">{{ currentData[0].nickname }}</div>
+    <div class="ContactsViewContent" v-if="isDefault && currentData[0]">
+      <div class="ContactsViewHeader">
+        <span class="title">好友资料</span>
+      </div>
+      <div class="ContactsViewBody">
+        <div class="userCardSection">
+          <div class="userCard">
+            <div class="userAvatar">
+              <img :src="currentData[0].avatar || defaultAvatar"/>
+            </div>
+            <div class="userInfo">
+              <div class="userNameRow">
+                <span class="userName">{{ currentData[0].nickname }}</span>
+                <span class="wechatId" v-if="currentData[0].wechatId">微信号：{{ currentData[0].wechatId }}</span>
+              </div>
+              <div class="userStatus" v-if="currentData[0].is_online">
+                <span class="onlineDot"></span>
+                <span class="statusText">在线</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="quickActions">
-          <button class="actionBtn" @click="sendMessage">
-            <span class="btnIcon msgIcon"></span>
-            <span class="btnText">发消息</span>
-          </button>
-          <button class="actionBtn" @click="startVoiceCall">
-            <span class="btnIcon voiceIcon"></span>
-            <span class="btnText">语音通话</span>
-          </button>
-          <button class="actionBtn" @click="startVideoCall">
-            <span class="btnIcon videoIcon"></span>
-            <span class="btnText">视频通话</span>
-          </button>
+        <div class="quickActionsSection">
+          <div class="quickActions">
+            <button class="actionBtn" @click="sendMessage">
+              <span class="actionIcon msgIcon"></span>
+              <span class="actionText">发消息</span>
+            </button>
+            <button class="actionBtn" @click="startVoiceCall">
+              <span class="actionIcon voiceIcon"></span>
+              <span class="actionText">语音通话</span>
+            </button>
+            <button class="actionBtn" @click="startVideoCall">
+              <span class="actionIcon videoIcon"></span>
+              <span class="actionText">视频通话</span>
+            </button>
+          </div>
         </div>
 
         <div class="settingsSection">
-          <div class="settingItem" @click="showRemarkSetting = !showRemarkSetting">
-            <span class="settingLabel">设置备注和标签</span>
-            <span class="settingArrow"></span>
-          </div>
-          <div class="settingContent" v-if="showRemarkSetting">
-            <input 
-              type="text" 
-              class="settingInput" 
-              v-model="editRemark" 
-              placeholder="请输入备注名"
-              @blur="saveRemark"
-              @keyup.enter="saveRemark"
-            />
-          </div>
+          <div class="settingList">
+            <div class="settingItem" @click="toggleRemarkInput">
+              <span class="settingLabel">备注和标签</span>
+              <span class="settingValue" v-if="currentData[0].remark">{{ currentData[0].remark }}</span>
+              <span class="settingArrow"></span>
+            </div>
+            <div class="settingInputRow" v-show="showRemarkInput">
+              <input 
+                type="text" 
+                class="settingInput" 
+                v-model="editRemark" 
+                placeholder="请输入备注名"
+                @blur="saveRemark"
+                @keyup.enter="saveRemark"
+              />
+            </div>
 
-          <div class="settingItem">
-            <span class="settingLabel">消息免打扰</span>
-            <div class="settingToggle" :class="{ active: isMuted }" @click="toggleMute"></div>
-          </div>
+            <div class="settingItem">
+              <span class="settingLabel">消息免打扰</span>
+              <div class="settingToggle" :class="{ active: isMuted }" @click="toggleMute"></div>
+            </div>
 
-          <div class="settingItem">
-            <span class="settingLabel">设为星标朋友</span>
-            <div class="settingToggle" :class="{ active: isStarFriend }" @click="toggleStarFriend"></div>
-          </div>
+            <div class="settingItem">
+              <span class="settingLabel">设为星标朋友</span>
+              <div class="settingToggle" :class="{ active: isStarFriend }" @click="toggleStarFriend"></div>
+            </div>
 
-          <div class="settingItem">
-            <span class="settingLabel">加入黑名单</span>
-            <div class="settingToggle" :class="{ active: isBlacklist }" @click="toggleBlacklist"></div>
+            <div class="settingItem">
+              <span class="settingLabel">加入黑名单</span>
+              <div class="settingToggle" :class="{ active: isBlacklist }" @click="toggleBlacklist"></div>
+            </div>
           </div>
         </div>
 
-        <div class="bottomActions">
+        <div class="dangerSection">
           <button class="dangerBtn" @click="confirmDeleteFriend">删除好友</button>
         </div>
 
-        <div class="inGame" v-if="LatelyGame && LatelyGame.length > 0">
-          <h3>最近正在玩</h3>
-          <ul>
-            <li v-for="list in LatelyGame" :key="list.game_id" :gameid="list.game_id">
+        <div class="gameSection" v-if="LatelyGame && LatelyGame.length > 0">
+          <div class="sectionTitle">最近正在玩</div>
+          <div class="gameList">
+            <div class="gameItem" v-for="list in LatelyGame" :key="list.game_id">
               <img :src="list.logo"/>
-              <p>{{ list.name }}</p>
-            </li>
-          </ul>
+              <span class="gameName">{{ list.name }}</span>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="friendRequestView" v-if="isDefault && type">
+    <div class="friendRequestView" v-if="isDefault && type">
+      <div class="ContactsViewHeader">
+        <span class="title">好友申请</span>
+      </div>
+      <div class="ContactsViewBody">
         <div class="requestCard">
           <div class="userAvatar">
             <img :src="currentData[0].avatar || defaultAvatar"/>
@@ -127,6 +148,7 @@ export default {
           this.isStarFriend = val[0].isStarFriend || false
           this.isBlacklist = val[0].isBlacklist || false
           this.isMuted = val[0].isMuted || false
+          this.showRemarkInput = false
         }
       },  
       deep:true
@@ -147,7 +169,7 @@ export default {
       isStarFriend: false,
       isBlacklist: false,
       isMuted: false,
-      showRemarkSetting: false,
+      showRemarkInput: false,
       showConfirmDialog: false,
       confirmDialogTitle: '',
       confirmDialogMessage: '',
@@ -156,10 +178,13 @@ export default {
     }
   },
   methods: {
+    toggleRemarkInput() {
+      this.showRemarkInput = !this.showRemarkInput
+    },
     saveRemark() {
       if (this.currentData[0]) {
         this.currentData[0].remark = this.editRemark
-        this.showRemarkSetting = false
+        this.showRemarkInput = false
       }
     },
     toggleStarFriend() {

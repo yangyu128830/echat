@@ -380,7 +380,19 @@ export default {
       if (this.isManageMode) {
         this.toggleSelectFriend(friend.aid)
       } else {
-        this.mFadd(friend.aid, friend.id, false)
+        var dom = event.currentTarget,
+            $ContactsCli = $('.Contacts .ChatList li');
+        $ContactsCli.removeClass('current')
+        $(dom).addClass('current')
+        this.type = false
+        this.isDefault = true
+        var friendData = $.extend(true, {}, friend)
+        friendData.id = friend.id
+        friendData.message_count = 0
+        friendData.last_message = ''
+        friendData.last_send_at = ''
+        friendData.current = 'current'
+        this.currentData = [friendData]
       }
     },
     toggleSelectFriend(aid) {
