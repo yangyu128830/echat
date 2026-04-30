@@ -4,296 +4,234 @@
   background:url(../../images/bg.png) no-repeat center top;
   width:608px;
   height:638px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  &::-webkit-scrollbar{
-    width: 6px;
-  }
-  &::-webkit-scrollbar-thumb {
-    border-radius: 3px;
-    background: rgba(0,0,0,0.2);
-  }
-  &:hover{
-    &::-webkit-scrollbar-track {
-      background: rgba(0,0,0,0.05);
+  overflow:hidden;
+
+  .ContactsViewCont{
+    width:100%;
+    height:100%;
+    overflow-y:auto;
+    overflow-x:hidden;
+    &::-webkit-scrollbar{
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 3px;
+      background: rgba(0,0,0,0.2);
     }
   }
 
   .infoDetail{
     width: 100%;
     height: auto;
-    min-height: 500px;
     padding: 0;
-    .userProfileSection{
+    background: #f7f9fa;
+
+    .userCard{
       background: #fff;
-      padding: 30px 40px;
-      border-bottom: 10px solid #f5f5f5;
-      .userProfileHeader{
-        display: flex;
-        align-items: flex-start;
-        margin-bottom: 20px;
-        .userAvatar{
-          width: 80px;
-          height: 80px;
-          border-radius: 8px;
-          overflow: hidden;
-          background: #999;
-          flex-shrink: 0;
-          margin-right: 24px;
-          img{
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-          }
-        }
-        .userBasicInfo{
-          flex: 1;
-          min-width: 0;
-          .userNameRow{
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-            .userName{
-              font-size: 20px;
-              font-weight: bold;
-              color: #333;
-              margin-right: 10px;
-            }
-            .userNickname{
-              font-size: 14px;
-              color: #999;
-            }
-          }
-          .userWechatId,
-          .userRegion{
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-            .label{
-              font-size: 13px;
-              color: #999;
-              margin-right: 8px;
-            }
-            .value{
-              font-size: 13px;
-              color: #333;
-            }
-            .copyBtn{
-              padding: 2px 8px;
-              font-size: 12px;
-              color: #0095ff;
-              background: transparent;
-              border: 1px solid #0095ff;
-              border-radius: 3px;
-              cursor: pointer;
-              outline: none;
-              margin-left: 10px;
-              &:hover{
-                background: rgba(0,149,255,0.1);
-              }
-            }
-          }
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #e1e2e6;
+
+      .userAvatar{
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #999;
+        flex-shrink: 0;
+        margin-right: 16px;
+
+        img{
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
       }
-      .userSignature{
-        padding-top: 16px;
-        border-top: 1px solid #e1e2e6;
-        .label{
+
+      .userInfo{
+        flex: 1;
+        min-width: 0;
+
+        .userName{
+          font-size: 17px;
+          font-weight: bold;
+          color: #333;
+          margin-bottom: 6px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .userAbout{
           font-size: 13px;
           color: #999;
-          margin-right: 8px;
-        }
-        .value{
-          font-size: 13px;
-          color: #666;
-          line-height: 1.6;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
     }
 
-    .userSettingsSection{
+    .quickActions{
       background: #fff;
-      padding: 0 40px;
-      margin-bottom: 10px;
-      .settingsTitle{
-        font-size: 13px;
-        color: #999;
-        padding: 16px 0 10px;
+      padding: 16px 0;
+      display: flex;
+      justify-content: center;
+      border-bottom: 10px solid #f7f9fa;
+
+      .actionBtn{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 64px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        margin: 0 8px;
+        transition: background 0.2s;
+        border-radius: 8px;
+
+        &:hover{
+          background: #f5f5f5;
+        }
+
+        &:active{
+          background: #e8e8e8;
+        }
+
+        .btnIcon{
+          width: 28px;
+          height: 28px;
+          margin-bottom: 6px;
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+        }
+
+        .btnText{
+          font-size: 12px;
+          color: #666;
+        }
       }
+    }
+
+    .settingsSection{
+      background: #fff;
+      margin-bottom: 10px;
+
       .settingItem{
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 0;
+        padding: 14px 30px;
+        cursor: pointer;
         border-bottom: 1px solid #f0f0f0;
+        transition: background 0.2s;
+
         &:last-child{
           border-bottom: none;
         }
+
+        &:hover{
+          background: #fafafa;
+        }
+
         .settingLabel{
-          display: flex;
-          align-items: center;
-          .settingIcon{
+          font-size: 14px;
+          color: #333;
+        }
+
+        .settingArrow{
+          width: 8px;
+          height: 8px;
+          border-right: 1px solid #999;
+          border-bottom: 1px solid #999;
+          transform: rotate(-45deg);
+          flex-shrink: 0;
+        }
+
+        .settingToggle{
+          width: 44px;
+          height: 24px;
+          border-radius: 12px;
+          background: #e1e2e6;
+          position: relative;
+          cursor: pointer;
+          transition: all 0.3s;
+          flex-shrink: 0;
+
+          &::before{
+            content: '';
+            position: absolute;
             width: 20px;
             height: 20px;
-            margin-right: 12px;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-          }
-          .settingText{
-            font-size: 14px;
-            color: #333;
-          }
-        }
-        .settingAction{
-          display: flex;
-          align-items: center;
-          .remarkInput{
-            width: 160px;
-            height: 30px;
-            padding: 0 10px;
-            font-size: 13px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            outline: none;
-            box-sizing: border-box;
-            &:focus{
-              border-color: #0095ff;
-            }
-          }
-          .groupSelect{
-            width: 160px;
-            height: 30px;
-            padding: 0 10px;
-            font-size: 13px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            outline: none;
-            box-sizing: border-box;
-            cursor: pointer;
+            border-radius: 50%;
             background: #fff;
-            &:focus{
-              border-color: #0095ff;
-            }
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
           }
-          .arrowIcon{
-            width: 8px;
-            height: 8px;
-            border-right: 1px solid #999;
-            border-bottom: 1px solid #999;
-            transform: rotate(-45deg);
-            margin-left: 10px;
+
+          &.active{
+            background: #07c160;
+
+            &::before{
+              left: 22px;
+            }
           }
         }
-        &.toggleItem{
-          .settingAction{
-            .toggleSwitch{
-              width: 44px;
-              height: 24px;
-              border-radius: 12px;
-              background: #e1e2e6;
-              position: relative;
-              cursor: pointer;
-              transition: all 0.3s;
-              &::before{
-                content: '';
-                position: absolute;
-                width: 20px;
-                height: 20px;
-                border-radius: 50%;
-                background: #fff;
-                top: 2px;
-                left: 2px;
-                transition: all 0.3s;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-              }
-              &.active{
-                background: #07c160;
-                &::before{
-                  left: 22px;
-                }
-              }
-            }
+      }
+
+      .settingContent{
+        padding: 0 30px 14px;
+        background: #fafafa;
+
+        .settingInput{
+          width: 100%;
+          height: 34px;
+          padding: 0 12px;
+          font-size: 14px;
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          outline: none;
+          box-sizing: border-box;
+          background: #fff;
+
+          &:focus{
+            border-color: #0095ff;
           }
         }
       }
     }
 
-    .actionButtons{
+    .bottomActions{
       background: #fff;
-      padding: 24px 40px 30px;
-      .actionRow{
-        display: flex;
-        justify-content: center;
-        margin-bottom: 16px;
-        &:last-child{
-          margin-bottom: 0;
+      padding: 20px 30px;
+      margin-bottom: 10px;
+
+      .dangerBtn{
+        width: 100%;
+        height: 42px;
+        font-size: 15px;
+        color: #fa5151;
+        background: #fff;
+        border: 1px solid #fa5151;
+        border-radius: 4px;
+        cursor: pointer;
+        outline: none;
+        transition: all 0.2s;
+
+        &:hover{
+          background: rgba(250,81,81,0.05);
         }
-        &.secondary{
-          .actionBtn{
-            &.primary{
-              background: #f5f5f5;
-              border-color: #ddd;
-              .btnText{
-                color: #333;
-              }
-              &:hover{
-                background: #e8e8e8;
-              }
-            }
-            &.danger{
-              .btnText{
-                color: #fa5151;
-              }
-              &:hover{
-                background: rgba(250,81,81,0.1);
-              }
-            }
-          }
-        }
-        .actionBtn{
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          width: 90px;
-          height: 70px;
-          margin: 0 12px;
-          background: #f5f5f5;
-          border: 1px solid #e1e2e6;
-          border-radius: 8px;
-          cursor: pointer;
-          outline: none;
-          transition: all 0.2s;
-          &:hover{
-            background: #e8e8e8;
-          }
-          &:active{
-            background: #ddd;
-          }
-          &.primary{
-            background: #fff;
-            border: 1px solid #0095ff;
-            .btnText{
-              color: #0095ff;
-            }
-            &:hover{
-              background: rgba(0,149,255,0.05);
-            }
-          }
-          .btnIcon{
-            width: 32px;
-            height: 32px;
-            margin-bottom: 6px;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-          }
-          .btnText{
-            font-size: 12px;
-            color: #666;
-          }
+
+        &:active{
+          background: rgba(250,81,81,0.1);
         }
       }
     }
@@ -302,35 +240,40 @@
       width: 100%;
       height: auto;
       margin: 0 auto;
-      padding-top: 20px;
-      margin-bottom: 30px;
+      padding: 20px 30px;
+      margin-bottom: 20px;
       background: #fff;
-      padding: 20px 40px;
+
       h3{
         font-weight: normal;
         font-style: normal;
         font-size: 14px;
         font-family: "Microsoft YaHei";
         color: #999;
-        margin-bottom: 20px;
+        margin-bottom: 16px;
       }
+
       ul{
         width: 100%;
         height: auto;
+
         li{
           float: left;
           width: 64px;
           height: auto;
           margin-right: 20px;
           text-align: center;
+
           &:last-child{
             margin-right: 0;
           }
+
           img{
-            width: 54px;
-            height: 54px;
+            width: 50px;
+            height: 50px;
             border-radius: 8px;
           }
+
           p{
             width: 64px;
             height: auto;
@@ -346,76 +289,90 @@
     }
   }
 
-  .friendRequestSection{
-    background: #fff;
-    padding: 30px 40px;
-    .requestHeader{
+  .friendRequestView{
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: #f7f9fa;
+
+    .requestCard{
+      background: #fff;
+      padding: 20px 30px;
       display: flex;
       align-items: flex-start;
-      margin-bottom: 30px;
+      border-bottom: 1px solid #e1e2e6;
+
       .userAvatar{
-        width: 64px;
-        height: 64px;
+        width: 60px;
+        height: 60px;
         border-radius: 8px;
         overflow: hidden;
         background: #999;
         flex-shrink: 0;
-        margin-right: 20px;
+        margin-right: 16px;
+
         img{
           width: 100%;
           height: 100%;
           object-fit: cover;
         }
       }
+
       .requestInfo{
         flex: 1;
         min-width: 0;
+
         .userName{
-          font-size: 18px;
+          font-size: 17px;
           font-weight: bold;
           color: #333;
-          margin-bottom: 10px;
+          margin-bottom: 8px;
         }
+
         .requestMsg{
           font-size: 14px;
           color: #666;
-          margin-bottom: 12px;
+          margin-bottom: 8px;
         }
+
         .verifyMsg{
-          .label{
-            font-size: 13px;
-            color: #999;
-          }
-          .value{
-            font-size: 13px;
-            color: #333;
-          }
+          font-size: 13px;
+          color: #999;
         }
       }
     }
+
     .requestActions{
+      background: #fff;
+      padding: 20px 30px;
       display: flex;
       justify-content: center;
+
       .actionBtn{
-        width: 140px;
-        height: 44px;
+        width: 130px;
+        height: 42px;
         font-size: 15px;
-        border-radius: 6px;
+        border-radius: 4px;
         cursor: pointer;
         outline: none;
-        margin: 0 15px;
-        &.accept{
+        margin: 0 12px;
+        transition: all 0.2s;
+
+        &.primary{
           color: #fff;
           background: #07c160;
           border: none;
+
           &:hover{
             background: #06ad56;
           }
         }
-        &.refuse{
+
+        &.default{
           color: #666;
           background: #f5f5f5;
           border: 1px solid #ddd;
+
           &:hover{
             background: #e8e8e8;
           }
@@ -434,7 +391,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    .dialogMask{
+
+    .dialogOverlay{
       position: absolute;
       top: 0;
       left: 0;
@@ -442,50 +400,59 @@
       bottom: 0;
       background: rgba(0,0,0,0.5);
     }
-    .dialogContent{
+
+    .dialogBox{
       position: relative;
-      width: 320px;
+      width: 300px;
       background: #fff;
       border-radius: 8px;
-      padding: 24px;
-      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
       .dialogTitle{
         font-size: 16px;
         font-weight: bold;
         color: #333;
-        margin-bottom: 12px;
+        text-align: center;
+        padding: 24px 24px 12px;
       }
+
       .dialogMessage{
         font-size: 14px;
         color: #666;
+        text-align: center;
         line-height: 1.6;
-        margin-bottom: 24px;
+        padding: 0 24px 24px;
       }
+
       .dialogActions{
         display: flex;
-        justify-content: center;
+        border-top: 1px solid #e1e2e6;
+
         .dialogBtn{
-          width: 110px;
-          height: 40px;
-          font-size: 14px;
-          border-radius: 4px;
+          flex: 1;
+          height: 46px;
+          font-size: 15px;
+          border: none;
+          background: transparent;
           cursor: pointer;
           outline: none;
-          margin: 0 8px;
-          &.cancel{
+          transition: background 0.2s;
+
+          &:first-child{
+            border-right: 1px solid #e1e2e6;
             color: #666;
-            background: #f5f5f5;
-            border: 1px solid #ddd;
+
             &:hover{
-              background: #e8e8e8;
+              background: #f5f5f5;
             }
           }
-          &.confirm{
-            color: #fff;
-            background: #0095ff;
-            border: none;
+
+          &:last-child{
+            color: #0095ff;
+
             &:hover{
-              background: #0086e6;
+              background: #f5f5f5;
             }
           }
         }
@@ -493,6 +460,7 @@
     }
   }
 }
+
 .defaultState{
   background: #F7F9FA url(/static/img/defaultState.0253b97.png) no-repeat center center;
   background-size: contain;
