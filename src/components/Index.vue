@@ -13,10 +13,10 @@
            <div class="icon"></div>
            <span class="messageNum" v-show="$store.state.menu.applyNum > 0">{{$store.state.menu.applyNum > 99 ? '99+' : $store.state.menu.applyNum}}</span>
         </li>
-        <li :class="['favorites',{'current':$store.state.menu.favorites === true}]" @click="$store.commit('menustate',{favorites:true,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
+        <li :class="['moments',{'current':$store.state.menu.moments === true}]" @click="$store.commit('menustate',{moments:true,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
            <div class="icon"></div>
         </li>
-        <li :class="['moments',{'current':$store.state.menu.moments === true}]" @click="$store.commit('menustate',{moments:true,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
+        <li :class="['favorites',{'current':$store.state.menu.favorites === true}]" @click="$store.commit('menustate',{favorites:true,messageNum:$store.state.menu.messageNum,applyNum:$store.state.menu.applyNum})">
            <div class="icon"></div>
         </li>
       </ul>
