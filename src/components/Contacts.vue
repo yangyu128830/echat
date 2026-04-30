@@ -78,11 +78,7 @@
                   </div>
                   <div class="userInfo">
                     <div class="userInfoA">
-                      <span class="name textHidden">{{ list.remark || list.nickname }}</span>
-                      <span v-if="list.remark && list.nickname !== list.remark" class="nickname textHidden">({{list.nickname}})</span>
-                    </div>
-                    <div class="userInfoB">
-                      <span class="wechatId textHidden">微信号: {{list.wechatId || '-'}}</span>
+                      <span class="name textHidden">{{ list.nickname }}</span>
                     </div>
                   </div>
                 </li>
