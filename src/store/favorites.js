@@ -1,17 +1,8 @@
 export default {
     state:{
-        list:[],
         favorites:[]
     },
     mutations:{
-        contextMenuState:function(state, data){
-        },
-        quoteMessage:function(state, data){
-        },
-        forwardMessage:function(state, data){
-        },
-        deleteMessage:function(state, data){
-        },
         addFavorite:function(state, data){
             var savedFavorites = localStorage.getItem('echat_favorites')
             var favorites = []
@@ -27,7 +18,8 @@ export default {
             for (var i = 0; i < favorites.length; i++) {
                 if (favorites[i].id === data.id || 
                     (favorites[i].text === data.text && 
-                     favorites[i].favoriteTime - data.favoriteTime < 1000)) {
+                     favorites[i].favoriteTime && data.favoriteTime &&
+                     Math.abs(favorites[i].favoriteTime - data.favoriteTime) < 1000)) {
                     exists = true
                     break
                 }
@@ -75,13 +67,6 @@ export default {
         clearAllFavorites:function(state){
             localStorage.removeItem('echat_favorites')
             state.favorites = []
-        },
-        menustateFavorites:function(state, data){
-            if (data.favorites === true) {
-                state.cause = false
-                state.other = false
-                state.moments = false
-            }
         }
     }
 }

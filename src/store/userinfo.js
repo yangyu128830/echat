@@ -14,6 +14,23 @@ export default {
             isBlocked: false,
             isMuted: false,
             isPinned: false
+        },
+        contextMenu: {
+            show: false,
+            position: { x: 0, y: 0 },
+            messageInfo: null
+        },
+        quoteMessage: {
+            message: null,
+            chatData: null
+        },
+        forwardMessage: {
+            message: null
+        },
+        deleteMessage: {
+            message: null,
+            index: -1,
+            chatData: null
         }
     },
     mutations: {
@@ -41,6 +58,29 @@ export default {
             if (data.isPinned !== undefined) {
                 state.chatMorePop.isPinned = data.isPinned
             }
+        },
+        contextMenuState(state, data) {
+            if (data.show !== undefined) {
+                state.contextMenu.show = data.show
+            }
+            if (data.position !== undefined) {
+                state.contextMenu.position = data.position || { x: 0, y: 0 }
+            }
+            if (data.messageInfo !== undefined) {
+                state.contextMenu.messageInfo = data.messageInfo
+            }
+        },
+        quoteMessage(state, data) {
+            state.quoteMessage.message = data.message || null
+            state.quoteMessage.chatData = data.chatData || null
+        },
+        forwardMessage(state, data) {
+            state.forwardMessage.message = data.message || null
+        },
+        deleteMessage(state, data) {
+            state.deleteMessage.message = data.message || null
+            state.deleteMessage.index = data.index !== undefined ? data.index : -1
+            state.deleteMessage.chatData = data.chatData || null
         }
     }
 }
